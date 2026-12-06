@@ -20,5 +20,19 @@ ek NSLocalNetworkUsageDescription "Yakındaki arkadaşlarınla internetsiz oynam
 ek NSBluetoothAlwaysUsageDescription "Yakındaki arkadaşlarınla internetsiz oynamak için"
 $PB -c "Delete :NSBonjourServices" "$P" 2>/dev/null || true
 $PB -c "Add :NSBonjourServices array" "$P"; $PB -c "Add :NSBonjourServices:0 string _poti-salon._tcp" "$P"; $PB -c "Add :NSBonjourServices:1 string _poti-salon._udp" "$P"
+# iOS 27 SDK: sahne (scene) yaşam döngüsü zorunlu
+$PB -c "Delete :UIMainStoryboardFile" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest dict" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UIApplicationSupportsMultipleScenes bool false" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations dict" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication array" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0 dict" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneConfigurationName string Default\ Configuration" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneDelegateClassName string \$(PRODUCT_MODULE_NAME).SceneDelegate" "$P" 2>/dev/null
+$PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneStoryboardFile string Main" "$P" 2>/dev/null
+if ! grep -q "class SceneDelegate" "$APP/AppDelegate.swift"; then cat ios-eklenti/SceneDelegate.swift.txt >> "$APP/AppDelegate.swift"; fi
+# Simge ve açılış ekranı
+cp ios-eklenti/AppIcon.png "$APP/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+for f in splash-2732x2732.png splash-2732x2732-1.png splash-2732x2732-2.png; do cp ios-eklenti/splash.png "$APP/Assets.xcassets/Splash.imageset/$f"; done
 echo "5/5 Xcode açılıyor…"; npx cap open ios
 echo "✅ Hazır. Xcode'da: App › Signing & Capabilities › Team = kendi Apple hesabın, sonra telefonunu seçip ▶︎"
