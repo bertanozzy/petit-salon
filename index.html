@@ -537,7 +537,7 @@ function gzSoyle(m){const b=document.getElementById(document.body.classList.cont
    setTimeout(ad,5000+Math.random()*9000)},sure*1000)};
  setTimeout(ad,2500)})();
 
-function gercekMi(){try{return al('salon_gercek','1')==='1'&&window.Ortak.durum().hayvan==='kedi'}catch(_){return false}}
+function gercekMi(){try{return al('salon_gercek',(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?'1':'0')==='1'&&window.Ortak.durum().hayvan==='kedi'}catch(_){return false}}
 function gercekKur(){const on=gercekMi(),e=document.getElementById('gercek');document.body.classList.toggle('gercekKedi',on);if(e)e.hidden=!on}
 (function(){const e=document.getElementById('gercek');if(!e)return;gercekKur();const tr=()=>L==='tr';
  const bal=document.getElementById('grBal');const de=(m,ms)=>{bal.textContent=m;bal.classList.add('ac');clearTimeout(de.t);de.t=setTimeout(()=>bal.classList.remove('ac'),ms||2600)};
