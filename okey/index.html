@@ -186,6 +186,8 @@ body.kolayMod .t.sec{transform:translateY(-10px)}
 @keyframes yeniT{50%{box-shadow:inset 0 1px 0 #fff,0 0 0 3px #7ee0a0,0 0 16px #7ee0a0}}
 body.kolayMod #bilgi{font-size:17px}
 @media (orientation:landscape) and (max-height:500px){body.kolayMod .kolay{position:absolute;right:calc(var(--sr,0px) + 8px);top:6px;width:200px;flex-direction:column;z-index:7;min-height:0}body.kolayMod .kb-b,body.kolayMod .kb-not{min-height:56px;font-size:16px;flex:none}body.kolayMod .alt{grid-template-columns:1fr}}
+@media (orientation:portrait){body.kolayMod .istaka{--th:calc(var(--tw)*1.9)}body.kolayMod .istaka .t{font-size:calc(var(--tw)*.78);padding-top:calc(var(--th)*.16)}}
+body.kolayMod .istaka .t.sec{box-shadow:inset 0 1px 0 #fff,0 0 0 3px #ffd84a,0 0 0 6px rgb(255 216 74/.35),0 12px 14px rgb(0 0 0/.35)}
 </style>
 <div class="tost" id="tost"></div>
 <canvas id="konf"></canvas>
@@ -289,7 +291,7 @@ function botOyna(){if(G.bitti||G.sira===0)return;if(YK&&YK.rol==='host'&&YK.kolt
   Ses.cal('tas');G.at[p].push(k.x);ilerle()}
 function cek(kaynak){if(G.sira!==0||G.faz!=='cek'||G.bitti)return;if(YK&&YK.rol==='misafir'){Yakin.gonder(null,{t:'cek',k:kaynak});tit();return}let x;
   if(kaynak==='sol'){const a=G.at[3];if(!a.length)return;x=a.pop();G.aldi=G.aldi||[[],[],[],[]];G.aldi[0].push(x)}else{if(!G.yigin.length){berabere();return}x=G.yigin.pop()}
-  Ses.cal('cek');ilkYap(0);G.el[0].push(x);const bos=G.ras.indexOf(null);G.ras[bos]=x.id;G.faz='at';secId=x.id;yeniId=x.id;yeniT=Date.now();kaydet();ciz();tit()}
+  Ses.cal('cek');ilkYap(0);G.el[0].push(x);const bos=G.ras.indexOf(null);G.ras[bos]=x.id;G.faz='at';secId=KOLAY()?null:x.id;yeniId=x.id;yeniT=Date.now();kaydet();ciz();tit()}
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function gosterebilir(p){return G&&!G.bitti&&G.sira===p&&!(G.ilk||[])[p]&&!(G.gst||[])[p]&&G.el[p].some(x=>!x.sh&&x.c===G.gos.c&&x.n===G.gos.n)}
 function gosterYap(p){if(YK&&YK.rol==='misafir'){if(p===0&&gosterebilir(0))Yakin.gonder(null,{t:'gst'});return}if(!gosterebilir(p))return;G.gst=G.gst||[];G.gst[p]=true;for(let q=0;q<4;q++)if(q!==p)PU[q]-=1;puYaz();kaydet();tost(adP(p)+t('gstA'));ciz();
@@ -368,7 +370,7 @@ function ciz(){
       h='<button class="kb-b kb-deste" data-kb="yigin"><span class="kb-ik"><i></i><i></i></span><b>'+(tr?'Desteden çek':'Draw from deck')+'</b></button>'+
         '<button class="kb-b kb-sol" data-kb="sol"'+(son?'':' disabled')+'><span class="kb-t">'+(son?tasHtml(son):'')+'</span><b>'+(son?(tr?'Yerdekini al':'Take this tile'):(tr?'Yerde taş yok':'No tile'))+'</b></button>'}
     else if(G.sira===0&&G.faz==='at'){
-      if(secId==null)h='<div class="kb-not">'+(tr?'Atmak istediğin taşa dokun':'Tap the tile you want to discard')+'</div>';
+      if(secId==null)h='<div class="kb-not">'+(tr?'Atmak istediğin taşa dokun · yeni çektiğin taş yeşil yanıyor':'Tap the tile to discard · your new tile glows green')+'</div>';
       else{const x=tasBul(secId),bt=x&&bitti(G.el[0].filter(y=>y!==x));
         h='<button class="kb-b kb-at" data-kb="at"><span class="kb-t">'+(x?tasHtml(x):'')+'</span><b>'+(tr?'Bu taşı at':'Discard this tile')+'</b></button>'+
           (bt?'<button class="kb-b kb-bit" data-kb="bitir"><b>'+(tr?'Bitir! 🎉':'Finish! 🎉')+'</b></button>':'<button class="kb-b kb-vaz" data-kb="vaz"><b>'+(tr?'Vazgeç':'Cancel')+'</b></button>')}}
@@ -400,11 +402,11 @@ $('pes').onclick=()=>{if(!G||G.bitti)return;perde('<h2>'+t('pesS')+'</h2><p>'+t(
 
 /* ---- dokunma ---- */
 const hay=$('hay');let sur=null;
-$('istaka').addEventListener('pointerdown',e=>{const te=e.target.closest('.t');if(!te||G.bitti)return;e.preventDefault();const id=+te.dataset.id;
+$('istaka').addEventListener('pointerdown',e=>{const te=e.target.closest('.t');if(!te&&KOLAY()&&secId!=null&&!G.bitti){const sl=e.target.closest('.sl');if(sl){yerDegis(secId,+sl.dataset.sl);kaydet();ciz();tit()}return}if(!te||G.bitti)return;e.preventDefault();const id=+te.dataset.id;
   const b=te.getBoundingClientRect();hay.innerHTML=tasHtml(tasBul(id));hay.style.setProperty('--tw',b.width+'px');hay.style.setProperty('--th',b.height+'px');
-  sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId};hay.style.transform='translate3d('+(e.clientX-b.width/2)+'px,'+(e.clientY-b.height/2)+'px,0)'});
+  sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId,t0:Date.now()};hay.style.transform='translate3d('+(e.clientX-b.width/2)+'px,'+(e.clientY-b.height/2)+'px,0)'});
 addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.pid)return;sur.lx=e.clientX;sur.ly=e.clientY;
-  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>8){sur.akti=true;hay.classList.add('ac');sur.el.classList.add('kalk')}
+  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>(KOLAY()?24:8)&&(!KOLAY()||Date.now()-sur.t0>160)){sur.akti=true;hay.classList.add('ac');sur.el.classList.add('kalk')}
   if(!sur.akti)return;hay.style.transform='translate3d('+(e.clientX-sur.w/2)+'px,'+(e.clientY-sur.h/2)+'px,0)';
   document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
 function hedefBul(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const sl=el.closest('.sl');if(sl)return {sl:+sl.dataset.sl,el:sl};
@@ -415,7 +417,7 @@ function yerDegis(id,b){const R=G.ras,a=R.indexOf(id);if(a<0||a===b)return;R[a]=
   if(e<0){R[a]=R[b];R[b]=id;return}
   if(e>b){for(let i=e;i>b;i--)R[i]=R[i-1]}else{for(let i=e;i<b;i++)R[i]=R[i+1]}R[b]=id}
 function birak(x,y){const s=sur;sur=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
-  if(!s.akti){secId=secId===s.id?null:s.id;ciz();return}
+  if(!s.akti){if(KOLAY()&&secId===s.id&&G.sira===0&&G.faz==='at'){at(s.id,false);return}secId=secId===s.id?(KOLAY()?s.id:null):s.id;ciz();tit();return}
   hay.style.display='none';const h=hedefBul(x,y);hay.style.display='';
   if(h&&h.sl!=null){yerDegis(s.id,h.sl);kaydet();ciz();tit();return}
   if(h&&h.orta&&G.sira===0&&G.faz==='at'){at(s.id,true);ciz();return}
