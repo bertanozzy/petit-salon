@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 </div>
 <div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
 <div class="tost" id="tost"></div>
+<script src="../titret.js"></script>
 <script src="../ses.js"></script><script src="../ebeveyn.js"></script>
 <script>
 {
@@ -96,7 +97,7 @@ function tus(k){if(D.bitti||$('perde').classList.contains('ac'))return;if(k==='s
   if(yazilan.length<5){yazilan+=k;try{Ses.cal('harf')}catch(e){}ciz()}}
 function salla(){const r=$('ic').querySelector('[data-s="'+D.tahmin.length+'"]');if(r){r.classList.remove('salla');void r.offsetWidth;r.classList.add('salla')}try{Ses.cal('hata')}catch(e){}}
 function gonder(){const g=yazilan;D.tahmin.push(g);yazilan='';const s=D.tahmin.length-1;if(D.tahmin.length===1){const n=seriIsle('kelime');if(n)setTimeout(()=>tost(seriMsj(n)),2200)}
-  if(g===CVP){D.bitti=true;D.kaz=true}else if(D.tahmin.length>=6){D.bitti=true}kaydet();ciz(s);try{Ses.cal('tik')}catch(e){}
+  if(g===CVP){D.bitti=true;D.kaz=true}else if(D.tahmin.length>=6){D.bitti=true}if(D.bitti)try{Titret(D.kaz?'bitis':'kayip')}catch(_){}kaydet();ciz(s);try{Ses.cal('tik')}catch(e){}
   setTimeout(()=>{if(D.kaz){const r=$('ic').querySelectorAll('[data-s="'+s+'"] .h');r.forEach((e,i)=>setTimeout(()=>e.classList.add('zipla'),i*90));tost(t('kaz')[s],1800);try{Ses.cal('kelime')}catch(e){}istYaz(true,s+1);setTimeout(istGoster,2000)}
     else if(D.bitti){tost(t('kayb')+CVP,2600);istYaz(false);setTimeout(istGoster,2600)}},5*180+500)}
 function istYaz(kaz,n){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0],son:-1}}catch(e){return {oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0],son:-1}}})();
