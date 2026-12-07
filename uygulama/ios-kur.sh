@@ -31,6 +31,7 @@ $PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessi
 $PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneDelegateClassName string \$(PRODUCT_MODULE_NAME).SceneDelegate" "$P" 2>/dev/null
 $PB -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0:UISceneStoryboardFile string Main" "$P" 2>/dev/null
 if ! grep -q "class SceneDelegate" "$APP/AppDelegate.swift"; then cat ios-eklenti/SceneDelegate.swift.txt >> "$APP/AppDelegate.swift"; fi
+if ! grep -q "^import WebKit" "$APP/AppDelegate.swift"; then sed -i "" "1s/^/import WebKit\n/" "$APP/AppDelegate.swift"; fi
 # Simge ve açılış ekranı
 cp ios-eklenti/AppIcon.png "$APP/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
 for f in splash-2732x2732.png splash-2732x2732-1.png splash-2732x2732-2.png; do cp ios-eklenti/splash.png "$APP/Assets.xcassets/Splash.imageset/$f"; done
