@@ -123,6 +123,7 @@ body.bitti .tepsi{display:none}body.bitti .bitb{display:flex}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde" role="dialog" aria-modal="true"><div class="kutu" id="kutu"></div></div>
 
+<script src="../titret.js"></script>
 <script src="../ses.js"></script><script src="../ebeveyn.js"></script><script>
 {
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
@@ -209,7 +210,7 @@ function ilkHtml(vurgu){const l=ilkOku();if(!l.length)return '<p>'+(L==='tr'?'He
 let sonT=null;
 function paraEkle(n){try{const v=Math.max(0,(+(localStorage.getItem('salon_altin')||120))+n);localStorage.setItem('salon_altin',String(v));return v}catch(e){return 0}}
 let sonPk=0;
-function oyunBitti(tekrar){if(!tekrar)Ses.cal('kaybet');if(!tekrar){sonPk=Math.max(2,Math.round(P/25));paraEkle(sonPk);gorevIlerle('oyun',1,true);gorevIlerle('puan',P)}if(!tekrar&&P>0){sonT=Date.now();const l=ilkOku();l.push({p:P,t:sonT});l.sort((a,b)=>b.p-a.p||a.t-b.t);try{localStorage.setItem('b9_ilk10',JSON.stringify(l.slice(0,10)))}catch(e){}}
+function oyunBitti(tekrar){if(!tekrar)try{Titret('kayip')}catch(_){}if(!tekrar)Ses.cal('kaybet');if(!tekrar){sonPk=Math.max(2,Math.round(P/25));paraEkle(sonPk);gorevIlerle('oyun',1,true);gorevIlerle('puan',P)}if(!tekrar&&P>0){sonT=Date.now();const l=ilkOku();l.push({p:P,t:sonT});l.sort((a,b)=>b.p-a.p||a.t-b.t);try{localStorage.setItem('b9_ilk10',JSON.stringify(l.slice(0,10)))}catch(e){}}
   const rek=!tekrar&&P>EN&&P>0;const rekB=rek&&EN>0;if(rekB){paraEkle(20);sonPk+=20}if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
   perde('<h2>'+t('bitti')+'</h2><p>'+t('puan')+'</p><div class="buyuk">'+P+'</div>'+'<p style="font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+sonPk+' 🪙'+(rekB?' (rekor +20)':'')+'</p>'+(rek?'<p class="rek">🏆 '+t('rekor')+'</p>':'<p>'+t('en')+': '+EN+'</p>')+(ilkOku().some(x=>x.t===sonT)?'<p style="margin-top:8px"><b>🏆 '+(L==='tr'?'İlk 10\'a girdin!':'You made the top 10!')+'</b></p>':'')+'<button class="git" data-yeni>'+t('yeni')+'</button><button class="ikinci" data-ilk>'+(L==='tr'?'En iyi 10':'Top 10')+'</button><button class="ikinci" data-kapat>'+t('bak')+'</button>')}
 $('ilk10').onclick=()=>perde('<h2>🏆 '+(L==='tr'?'En iyi 10 oyunun':'Your top 10')+'</h2>'+ilkHtml(sonT)+'<button class="git" data-kapat>'+(L==='tr'?'Tamam':'OK')+'</button>');
