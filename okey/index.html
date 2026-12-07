@@ -193,6 +193,7 @@ body.kolayMod .istaka .t.sec{box-shadow:inset 0 1px 0 #fff,0 0 0 3px #ffd84a,0 0
 <canvas id="konf"></canvas>
 <div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
 
+<script src="../titret.js"></script>
 <script src="../ses.js"></script><script src="../ebeveyn.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script><script src="../kedi.js"></script><script src="../yakin.js"></script>
 <script>
 {
@@ -289,9 +290,13 @@ function botOyna(){if(G.bitti||G.sira===0)return;if(YK&&YK.rol==='host'&&YK.kolt
   const k=botAt(el,p);el.splice(el.indexOf(k.x),1);
   if(k.bit){G.at[p].push(k.x);kazandi(p,k.x);return}
   Ses.cal('tas');G.at[p].push(k.x);ilerle()}
-function cek(kaynak){if(G.sira!==0||G.faz!=='cek'||G.bitti)return;if(YK&&YK.rol==='misafir'){Yakin.gonder(null,{t:'cek',k:kaynak});tit();return}let x;
+function cek(kaynak){if(G.sira!==0||G.faz!=='cek'||G.bitti)return;if(YK&&YK.rol==='misafir'){Yakin.gonder(null,{t:'cek',k:kaynak});tit();return}let x;let r0=null;try{const ke=kaynak==='sol'?($('d3').querySelector('.t')||$('d3')):($('yigin').querySelector('.t')||$('yigin'));r0=ke.getBoundingClientRect()}catch(_){}
   if(kaynak==='sol'){const a=G.at[3];if(!a.length)return;x=a.pop();G.aldi=G.aldi||[[],[],[],[]];G.aldi[0].push(x)}else{if(!G.yigin.length){berabere();return}x=G.yigin.pop()}
-  Ses.cal('cek');ilkYap(0);G.el[0].push(x);const bos=G.ras.indexOf(null);G.ras[bos]=x.id;G.faz='at';secId=KOLAY()?null:x.id;yeniId=x.id;yeniT=Date.now();kaydet();ciz();tit()}
+  Ses.cal('cek');ilkYap(0);G.el[0].push(x);const bos=G.ras.indexOf(null);G.ras[bos]=x.id;G.faz='at';secId=KOLAY()?null:x.id;yeniId=x.id;yeniT=Date.now();kaydet();ciz();tit();if(cekAni&&r0)eleUcur(x.id,r0)}
+function eleUcur(id,r0){try{const el=$('istaka').querySelector('.t[data-id="'+id+'"]');if(!el||!el.animate)return;const r1=el.getBoundingClientRect();const dx=r0.left+r0.width/2-(r1.left+r1.width/2),dy=r0.top+r0.height/2-(r1.top+r1.height/2);const sc=Math.max(.8,Math.min(1.6,r0.width/r1.width||1));
+  const k=document.createElement('div');k.className='hay ac';k.innerHTML=tasHtml(tasBul(id));k.style.setProperty('--tw',r1.width+'px');k.style.setProperty('--th',r1.height+'px');k.style.zIndex=9999;const B='translate3d('+r1.left+'px,'+r1.top+'px,0) ';document.body.appendChild(k);el.style.visibility='hidden';
+  const a=k.animate([{transform:B+'translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(-6deg)',boxShadow:'0 4px 6px rgba(0,0,0,.25)'},{transform:B+'translate('+dx*.35+'px,'+(dy*.35-34)+'px) scale(1.22) rotate(5deg)',boxShadow:'0 26px 26px rgba(0,0,0,.4)',offset:.55},{transform:B+'translate(0,-6px) scale(1.04)',offset:.85},{transform:B}],{duration:760,easing:'cubic-bezier(.45,.05,.25,1)'});
+  const bit=()=>{k.remove();const e2=$('istaka').querySelector('.t[data-id="'+id+'"]');if(e2)e2.style.visibility=''};a.onfinish=bit;setTimeout(bit,1200)}catch(_){}}
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function gosterebilir(p){return G&&!G.bitti&&G.sira===p&&!(G.ilk||[])[p]&&!(G.gst||[])[p]&&G.el[p].some(x=>!x.sh&&x.c===G.gos.c&&x.n===G.gos.n)}
 function gosterYap(p){if(YK&&YK.rol==='misafir'){if(p===0&&gosterebilir(0))Yakin.gonder(null,{t:'gst'});return}if(!gosterebilir(p))return;G.gst=G.gst||[];G.gst[p]=true;for(let q=0;q<4;q++)if(q!==p)PU[q]-=1;puYaz();kaydet();tost(adP(p)+t('gstA'));ciz();
@@ -394,7 +399,7 @@ function pesEt(){if(!G||G.bitti)return;if(YK&&YK.rol==='misafir'){tost(L==='tr'?
   const x0=m.left+m.width/2-sut*w/2,y0=m.top+m.height*.56;
   kl.forEach(([c,r],i)=>{const sx=x0+(i%sut)*w+(Math.random()*8-4),sy=y0+Math.floor(i/sut)*h+(Math.random()*8-4),rot=Math.random()*30-15;
     c.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+((sx-r.left)*.5)+'px,'+((sy-r.top)*.5-70)+'px) rotate('+rot*2+'deg)',offset:.55},{transform:'translate('+(sx-r.left)+'px,'+(sy-r.top)+'px) rotate('+rot+'deg)'}],{duration:650,delay:260+i*35,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'})});
-  try{navigator.vibrate&&navigator.vibrate([30,60,30])}catch(e){}
+  try{Titret('bitis')}catch(e){}
   ciz();ist.querySelectorAll('.t').forEach(x=>x.style.visibility='hidden');
   setTimeout(()=>perde('<div class="av">'+KAR[RK[kz]].svg+'</div><h2>'+t('pesB')+'</h2><p>'+adP(kz)+t('pesK')+'</p>'+puTablo()+(son0?oyunSonu():'<button data-yeni>'+t('yeni')+'</button><button data-yenioyun style="background:#eef0f3;color:#152033">'+t('yeniOy')+' (20-20)</button>')),260+n*35+900)}
 function pesTemizle(){document.querySelectorAll('[data-dus]').forEach(x=>x.remove());$('istaka').getAnimations().forEach(a=>a.cancel())}
@@ -406,7 +411,7 @@ $('istaka').addEventListener('pointerdown',e=>{const te=e.target.closest('.t');i
   const b=te.getBoundingClientRect();hay.innerHTML=tasHtml(tasBul(id));hay.style.setProperty('--tw',b.width+'px');hay.style.setProperty('--th',b.height+'px');
   sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId,t0:Date.now()};hay.style.transform='translate3d('+(e.clientX-b.width/2)+'px,'+(e.clientY-b.height/2)+'px,0)'});
 addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.pid)return;sur.lx=e.clientX;sur.ly=e.clientY;
-  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>(KOLAY()?24:8)&&(!KOLAY()||Date.now()-sur.t0>160)){sur.akti=true;hay.classList.add('ac');sur.el.classList.add('kalk')}
+  const _d=Math.hypot(e.clientX-sur.x,e.clientY-sur.y);if(!sur.akti&&(KOLAY()?(_d>24||(_d>14&&Date.now()-sur.t0>160)):_d>8)){sur.akti=true;hay.classList.add('ac');sur.el.classList.add('kalk')}
   if(!sur.akti)return;hay.style.transform='translate3d('+(e.clientX-sur.w/2)+'px,'+(e.clientY-sur.h/2)+'px,0)';
   document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
 function hedefBul(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const sl=el.closest('.sl');if(sl)return {sl:+sl.dataset.sl,el:sl};
@@ -417,7 +422,7 @@ function yerDegis(id,b){const R=G.ras,a=R.indexOf(id);if(a<0||a===b)return;R[a]=
   if(e<0){R[a]=R[b];R[b]=id;return}
   if(e>b){for(let i=e;i>b;i--)R[i]=R[i-1]}else{for(let i=e;i<b;i++)R[i]=R[i+1]}R[b]=id}
 function birak(x,y){const s=sur;sur=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
-  if(!s.akti){if(KOLAY()&&secId===s.id&&G.sira===0&&G.faz==='at'){at(s.id,false);return}secId=secId===s.id?(KOLAY()?s.id:null):s.id;ciz();tit();return}
+  if(!s.akti){secId=secId===s.id?null:s.id;ciz();tit();return}
   hay.style.display='none';const h=hedefBul(x,y);hay.style.display='';
   if(h&&h.sl!=null){yerDegis(s.id,h.sl);kaydet();ciz();tit();return}
   if(h&&h.orta&&G.sira===0&&G.faz==='at'){at(s.id,true);ciz();return}
@@ -437,10 +442,10 @@ addEventListener('pointermove',e=>{if(!cs||e.pointerId!==cs.pid)return;cs.lx=e.c
   if(!cs.akti&&Math.hypot(e.clientX-cs.x,e.clientY-cs.y)>8){cs.akti=true;hay.classList.add('ac')}
   if(!cs.akti)return;hay.style.transform='translate3d('+(e.clientX-cs.w/2)+'px,'+(e.clientY-cs.h/2)+'px,0)';
   document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
-function cekBirak(x,y){const c=cs;cs=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
+let cekAni=true;function cekBirak(x,y){const c=cs;cs=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
   if(!c.akti){cek(c.kaynak);return}
   hay.style.display='none';const h=hedefBul(x,y);hay.style.display='';
-  if(h&&h.sl!=null){const n0=G.el[0].length;cek(c.kaynak);if(G.el[0].length>n0){const id=G.el[0][G.el[0].length-1].id;yerDegis(id,h.sl);kaydet();ciz()}}}
+  if(h&&h.sl!=null){const n0=G.el[0].length;cekAni=false;try{cek(c.kaynak)}finally{cekAni=true}if(G.el[0].length>n0){const id=G.el[0][G.el[0].length-1].id;yerDegis(id,h.sl);kaydet();ciz()}}}
 addEventListener('pointerup',e=>{if(cs&&e.pointerId===cs.pid)cekBirak(e.clientX,e.clientY)});
 addEventListener('pointercancel',()=>{if(cs)cekBirak(cs.lx??cs.x,cs.ly??cs.y)});
 $('masa').addEventListener('click',e=>{if(e.target.closest('#gstB'))gosterYap(0)});
