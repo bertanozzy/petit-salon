@@ -5,10 +5,39 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard scene is UIWindowScene else { return }
+        Titretici.bagla(self, deneme: 0)
     }
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         if let url = URLContexts.first?.url {
             _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, open: url, options: [:])
+        }
+    }
+}
+
+// Oyun sonu titreşimi: JS -> window.webkit.messageHandlers.titret.postMessage('bitis'|'kayip'|'hafif')
+// (dosyanın başına "import WebKit" eklenmeli)
+final class Titretici: NSObject, WKScriptMessageHandler {
+    nonisolated(unsafe) static let shared = Titretici()
+    nonisolated(unsafe) static var bagli = false
+    static func bagla(_ sd: SceneDelegate, deneme: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            if bagli { return }
+            if let vc = sd.window?.rootViewController as? CAPBridgeViewController, let wv = vc.webView {
+                wv.configuration.userContentController.add(shared, name: "titret")
+                bagli = true
+            } else if deneme < 20 {
+                bagla(sd, deneme: deneme + 1)
+            }
+        }
+    }
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        let t = (message.body as? String) ?? "hafif"
+        DispatchQueue.main.async {
+            switch t {
+            case "bitis": UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case "kayip": UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
         }
     }
 }
