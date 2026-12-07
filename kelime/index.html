@@ -46,9 +46,25 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 .ornek{display:flex;gap:4px;justify-content:center;margin:6px 0}.ornek .h{width:38px;height:38px;font-size:18px}
 .sayac{font:800 26px Rubik,sans-serif;font-variant-numeric:tabular-nums}
 .cvp{text-align:center;margin:-4px 0 10px}.cvp small{display:block;color:var(--mut,#8a8f88);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.cvp b{display:flex;gap:5px;justify-content:center}.cvp i{font-style:normal;width:38px;height:38px;border-radius:9px;background:#3a9d5d;color:#fff;display:grid;place-items:center;font:800 20px Rubik,sans-serif}
+
+.bant{flex:none;display:flex;justify-content:center;gap:8px;margin-top:2px}
+.bant .p{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:var(--hc);box-shadow:0 1px 3px rgb(0 0 0/.08);font-weight:800;font-size:14px;color:var(--ink)}
+.bant .hak i{width:9px;height:9px;border-radius:50%;background:var(--dogru);display:inline-block}
+.bant .hak i.k{background:var(--kenar)}
+.anlam{margin:12px 2px 2px;padding:12px 14px;border-radius:14px;background:light-dark(#eef7f0,#1f2a23);color:var(--ink)!important;font-size:15px;line-height:1.45;text-align:left}
+.anlam span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dogru);margin-bottom:3px}
+@media (orientation:portrait){
+ .ic{width:min(376px,100%,calc((100vh - 310px) * .84));width:min(376px,100%,calc((100dvh - 310px) * .84));gap:7px}
+ .sat{gap:7px}
+ .h{font-size:clamp(26px,8.6vw,38px);border-radius:12px}
+ .t{height:60px;max-width:46px;font-size:19px;border-radius:10px;box-shadow:0 2px 0 light-dark(#cfc8b8,#1b1e22)}
+ .t.gen{max-width:72px;font-size:14px}
+ .klavye{gap:8px}
+}
 @media (orientation:landscape) and (max-height:520px){
   .kap{max-width:none;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:16px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
   .ust{grid-column:1/-1}
+  .bant{display:none}
   .izgara{grid-column:1;grid-row:2}
   .ic{width:auto;height:calc(100vh - 90px);height:calc(100dvh - 90px);max-height:100%}
   .h{font-size:clamp(16px,5vh,26px)}
@@ -60,12 +76,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 <body>
 <div class="kap">
   <header class="ust"><a class="yu" href="../index.html" aria-label="Oyun Salonu">‹</a><h1><i>K</i><span id="tBas">Günün Kelimesi</span></h1><button class="yu" data-ses-dugme aria-label="Ses">🔊</button><button class="yu" id="nasil">?</button><button class="yu" id="istB">📊</button></header>
-  <div class="izgara"><div class="ic" id="ic"></div></div>
+  <div class="bant" id="bant"></div><div class="izgara"><div class="ic" id="ic"></div></div>
   <div class="klavye" id="klavye"></div>
 </div>
 <div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
 <div class="tost" id="tost"></div>
 <script src="../titret.js"></script>
+<script src="anlam.js"></script>
 <script src="../ses.js"></script><script src="../ebeveyn.js"></script>
 <script>
 {
@@ -85,7 +102,8 @@ const up=s=>s.toLocaleUpperCase('tr');
 function renkler(g){const r=Array(5).fill('y'),kal={};for(let i=0;i<5;i++){if(g[i]===CVP[i])r[i]='d';else kal[CVP[i]]=(kal[CVP[i]]||0)+1}
   for(let i=0;i<5;i++){if(r[i]==='d')continue;if(kal[g[i]]){r[i]='v';kal[g[i]]--}}return r}
 function kaydet(){yaz('kelime_gun',JSON.stringify(D))}
-function ciz(anim){const ic=$('ic');let h='';for(let s=0;s<6;s++){h+='<div class="sat" data-s="'+s+'">';const g=D.tahmin[s];const rr=g?renkler(g):null;
+function bantCiz(){try{const st=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{seri:0};let seri=st.seri||0;if(st.son!=null&&st.son<no-1)seri=0;const kal=6-D.tahmin.length;$('bant').innerHTML='<span class="p">#'+(no+1)+'</span><span class="p">🔥 '+seri+(L==='tr'?' gün':' days')+'</span><span class="p hak">'+(D.bitti?(D.kaz?'✓ '+(L==='tr'?'Bulundu':'Solved'):(L==='tr'?'Yarın yenisi':'New tomorrow')):[0,1,2,3,4,5].map(i=>'<i class="'+(i<D.tahmin.length?'k':'')+'"></i>').join(''))+'</span>'}catch(_){}}
+function ciz(anim){const ic=$('ic');bantCiz();let h='';for(let s=0;s<6;s++){h+='<div class="sat" data-s="'+s+'">';const g=D.tahmin[s];const rr=g?renkler(g):null;
   for(let i=0;i<5;i++){const ch=g?g[i]:(s===D.tahmin.length?(yazilan[i]||''):'');let c='h';if(g)c+=' '+rr[i]+(anim===s?' cevir':'');else if(ch)c+=' dolu';h+='<div class="'+c+'"'+(anim===s?' style="animation-delay:'+(i*.18)+'s"':'')+'>'+ch+'</div>'}h+='</div>'}ic.innerHTML=h;
   if(anim!=null){ic.querySelectorAll('[data-s="'+anim+'"] .h').forEach((e,i)=>{const cl=[...e.classList].find(x=>'dvy'.includes(x)&&x.length===1);e.classList.remove('d','v','y');e.style.background='var(--hc)';e.style.color='var(--ink)';e.style.borderColor='var(--mut)';setTimeout(()=>{e.classList.add(cl);e.style.background='';e.style.color='';e.style.borderColor=''},i*180+250)})}
   klavye()}
@@ -108,8 +126,8 @@ const seriMsj=n=>n>1?'🔥 '+n+(L==='en'?'-day streak!':' günlük seri!'):(L===
 function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 function kalanSure(){const d=new Date(),y=new Date(d);y.setHours(SAAT,0,0,0);if(y<=d)y.setDate(y.getDate()+1);const s=Math.floor((y-d)/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
 let sz=null;
-function istGoster(){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0]};if(s.son!=null&&s.son<no-1)s.seri=0;const mx=Math.max(1,...s.dag);
-  perde((D.bitti?'<div class="cvp">'+(D.kaz?'🎉 ':'')+'<small>'+(L==='tr'?'Günün kelimesi':'Today\'s word')+'</small><b>'+[...CVP].map(c=>'<i>'+c+'</i>').join('')+'</b></div>':'')+'<h2>'+t('ist')+'</h2><div class="ist"><div><b>'+s.oyn+'</b>'+t('oyn')+'</div><div><b>'+(s.oyn?Math.round(s.kaz/s.oyn*100):0)+'</b>'+t('kazY')+'</div><div><b>'+s.seri+'</b>'+t('seri')+'</div><div><b>'+s.en+'</b>'+t('en')+'</div></div><p style="font-weight:700;color:var(--ink);text-align:left;margin-bottom:6px">'+t('dag')+'</p><div class="dag">'+s.dag.map((v,i)=>'<div>'+(i+1)+'<i class="'+(D.kaz&&D.tahmin.length===i+1?'on':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('')+'</div>'+
+function istGoster(){setTimeout(bantCiz,0);const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0]};if(s.son!=null&&s.son<no-1)s.seri=0;const mx=Math.max(1,...s.dag);
+  perde((D.bitti?'<div class="cvp">'+(D.kaz?'🎉 ':'')+'<small>'+(L==='tr'?'Günün kelimesi':'Today\'s word')+'</small><b>'+[...CVP].map(c=>'<i>'+c+'</i>').join('')+'</b>'+((window.ANLAM||{})[CVP]?'<p class="anlam"><span>'+(L==='tr'?'Anlamı':'Meaning')+'</span>'+window.ANLAM[CVP]+'</p>':'')+'</div>':'')+'<h2>'+t('ist')+'</h2><div class="ist"><div><b>'+s.oyn+'</b>'+t('oyn')+'</div><div><b>'+(s.oyn?Math.round(s.kaz/s.oyn*100):0)+'</b>'+t('kazY')+'</div><div><b>'+s.seri+'</b>'+t('seri')+'</div><div><b>'+s.en+'</b>'+t('en')+'</div></div><p style="font-weight:700;color:var(--ink);text-align:left;margin-bottom:6px">'+t('dag')+'</p><div class="dag">'+s.dag.map((v,i)=>'<div>'+(i+1)+'<i class="'+(D.kaz&&D.tahmin.length===i+1?'on':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('')+'</div>'+
    (D.bitti?'<p>'+t('sonraki')+'</p><div class="sayac" id="sayac">'+kalanSure()+'</div><button class="ana" id="paylas">'+t('paylas')+'</button>':'')+'<button class="ikinci" data-kapat>'+t('kapat')+'</button>');
   clearInterval(sz);sz=setInterval(()=>{const e=$('sayac');if(e)e.textContent=kalanSure();else clearInterval(sz)},1000);
   const p=$('paylas');if(p)p.onclick=()=>{const em={d:'🟩',v:'🟨',y:'⬜'};const txt=t('bas')+' #'+(no+1)+' '+(D.kaz?D.tahmin.length:'X')+'/6\n'+D.tahmin.map(g=>renkler(g).map(x=>em[x]).join('')).join('\n');try{navigator.clipboard.writeText(txt).then(()=>tost(t('kopya')))}catch(e){}}}
