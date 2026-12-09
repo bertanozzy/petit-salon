@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Satranç">
 <meta name="theme-color" content="#121816">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../yazi/fonts.css">
 <style>
 /* VOICE: sakin, kibar, düşündürücü · IDEA: ahşap masada klasik satranç, karşında salonun karakterleri
    COLOUR: koyu ceviz zemin, krem-bal kareler, altın vurgular · TYPE: Rubik */
@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 .kutu .ana{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;background:var(--koyuM);color:#fff8ec;font-weight:800;font-size:16px}
 .kutu .ikinci{display:block;width:100%;margin-top:8px;padding:11px;border-radius:14px;background:#ebe6dc;color:var(--koyuM);font-weight:700}
 .terfi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.terfi button{aspect-ratio:1;border-radius:14px;background:#f1ede5;padding:6px}.terfi svg{width:100%;height:100%}
-.renk{display:flex;gap:8px;margin-bottom:6px}.renk button{flex:1;padding:10px;border-radius:14px;background:#f1ede5;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}.renk button.on{background:var(--koyuM);color:#fff8ec}.renk svg{width:26px;height:26px}
+.renk{display:flex;gap:8px;margin-bottom:6px}.renk button{flex:1;padding:10px;border-radius:14px;background:#f1ede5;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}.renk button.on{background:var(--koyuM);color:#fff8ec}.renk svg{width:26px;height:26px}.renk button{white-space:nowrap;padding:10px 4px;font-size:15px;gap:5px}
 .temalar{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.temalar button{border-radius:14px;overflow:hidden;padding:8px;background:#f1ede5;display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;box-shadow:0 0 0 2px transparent}.temalar .or{display:grid;grid-template-columns:repeat(4,1fr);height:34px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px var(--c)}.temalar button.on{box-shadow:0 0 0 3px var(--koyuM)}
 .tost{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.85);background:linear-gradient(135deg,#ecd49b,#c09a52);color:#1d2422;font-weight:800;font-size:22px;padding:10px 20px;border-radius:16px;opacity:0;transition:.2s;pointer-events:none;z-index:60;white-space:nowrap}.tost.ac{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (orientation:landscape) and (max-height:620px){
@@ -199,6 +199,8 @@ body.neseli .pp.art{color:#2f8f3a;box-shadow:inset 0 0 0 2px #9fd3a5,0 3px 0 #6f
 .eloS em{font-style:normal;font-weight:800;font-size:13px;color:#a07a2c;flex-basis:100%;text-align:center}
 small.elo{color:#a07a2c!important;font-weight:800}
 small.sv.elo{white-space:nowrap;display:inline-block}
+.alt-sat .oyc>div:not(.av){min-width:0;flex:1}
+.alt-sat .oyc .ad{flex-wrap:wrap;row-gap:0;line-height:1.2}
 </style>
 </head>
 <body>
@@ -331,13 +333,13 @@ function oyCiz(){const s=O.s,ben=O.ben,rk=RAKIP[O.rakip]||RAKIP.lokum,kr=karakte
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function hamleCiz(){const h=O.hamleler;let x='';for(let i=0;i<h.length;i+=2)x+='<span'+(i>=h.length-2?' class="on"':'')+'><b>'+(i/2+1)+'.</b> '+h[i]+(h[i+1]?' '+h[i+1]:'')+'</span>';$('hamle').innerHTML=x;$('hamle').scrollLeft=1e6;$('hamle').scrollTop=1e6}
 /* ---- hamle ---- */
-function sec(i){const s=O.s;if(O.bitti||dusun||s.renk!==O.ben)return;
+function sec(i){const s=O.s;if(O.bitti||dusun||animVar||s.renk!==O.ben)return;
   if(secili!=null){const ms=yasL.filter(m=>m.y===i);if(ms.length){hamleYap(ms);return}}
   if(s.b[i]&&(s.b[i]===s.b[i].toUpperCase())===(O.ben==='w')){secili=i;yasL=S.yasal(s).filter(m=>m.a===i);try{Ses.cal('tik')}catch(e){}}else{secili=null;yasL=[]}ciz()}
 function hamleYap(ms){if(ms.length>1&&ms[0].terfi){terfiSor(ms);return}uygula(ms[0])}
 function terfiSor(ms){const r=O.ben;perde('<h2>'+t('terfi')+'</h2><div class="terfi">'+['q','r','b','n'].map(k=>'<button data-terfi="'+k+'">'+tasSVG(r==='w'?k.toUpperCase():k)+'</button>').join('')+'</div>');
   $('kutu').onclick=e=>{const b=e.target.closest('[data-terfi]');if(!b)return;const m=ms.find(x=>x.terfi.toLowerCase()===b.dataset.terfi);$('perde').classList.remove('ac');$('kutu').onclick=null;uygula(m)}}
-function uygula(m,bot,ileriden){const s=O.s;const sn=S.san(s,m);animasyon(m,()=>{if(O.bitti)return;saatDus();if(!ileriden)O.ileri=[];S.oyna(s,m);O.hamleler.push(sn);O.son={a:m.a,y:m.y};O.yigin.push(m);secili=null;yasL=[];
+function uygula(m,bot,ileriden){const s=O.s;if(animVar)return;const sn=S.san(s,m);if(!bot){secili=null;yasL=[]}animasyon(m,()=>{if(O.bitti)return;saatDus();if(!ileriden)O.ileri=[];S.oyna(s,m);O.hamleler.push(sn);O.son={a:m.a,y:m.y};O.yigin.push(m);secili=null;yasL=[];
   try{Ses.cal(m.al?'koy':'tas')}catch(e){}if(!bot&&O.hamleler.length<=2){const n=seriIsle('satranc');if(n)setTimeout(()=>tost(seriMsj(n)),900)}
   const d=S.durum(s);if(!d.bitti){if(bot)soyle(d.sah?'sah':m.al?'yedi':(Math.random()<.35?'hamle':null)||'_');else if(d.sah)soyle('sahYedi');else if(m.al)soyle('aldin')}kaydet();ciz();if(d.bitti){bitir(d);return}if(d.sah)tost(t('sah'));if(s.renk!==O.ben)setTimeout(botOyna,350)})}
 let animVar=0;function animasyon(m,son0){animVar=Date.now();const son=()=>{animVar=0;son0()};const tb=$('tahta'),el=tb.querySelector('.tas[data-i="'+m.a+'"]'),hed=tb.querySelector('[data-k="'+m.y+'"]');if(!el||!hed){son();return}
@@ -375,7 +377,7 @@ function rakipSec(){let sr=O&&RAKIP[O.rakip]?O.rakip:'lokum',sv=O&&O.sv?O.sv:+al
   const cizK=()=>perde('<h2>'+(tr?'Yeni oyun':'New game')+'</h2><p class="et">'+(tr?'Zorluk':'Difficulty')+'</p><div class="seg">'+[1,2,3].map(v=>'<button data-sv="'+v+'" class="'+(v===sv?'on':'')+'">'+svAd(v)+'<small>'+SEV[v].acik[tr?0:1]+' · +'+SEV[v].altin+' 🪙</small></button>').join('')+'</div>'
     +'<p class="et">'+(tr?'Süre':'Clock')+'</p><div class="seg">'+[[0,tr?'Süresiz':'No clock'],[5,tr?'5 dk':'5 min'],[10,tr?'10 dk':'10 min']].map(x=>'<button data-su="'+x[0]+'" class="'+(x[0]===su?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+'<p class="et">'+(tr?'Rakip':'Opponent')+'</p><button class="anah'+(kr?' on':'')+'" data-kr><span>'+(tr?'Karakterle oyna':'Play with characters')+'</span><i></i></button>'
     +(kr?'<div class="karlar">'+Object.keys(RAKIP).map(k=>'<button data-rk="'+k+'" class="'+(k===sr?'on':'')+'"><i>'+AVA[k]+'</i>'+RAKIP[k].ad+'</button>').join('')+'</div>':'')
-    +'<p class="et">'+t('renkS')+'</p><div class="renk">'+[['w',t('beyaz'),'K'],['b',t('siyah'),'k'],['r',t('rast'),'']].map(x=>'<button data-rn="'+x[0]+'" class="'+(x[0]===rn?'on':'')+'">'+(x[2]?tasSVG(x[2]):'🎲')+x[1]+'</button>').join('')+'</div><button class="ana" data-basla>'+t('basla')+'</button>');
+    +'<p class="et">'+t('renkS')+'</p><div class="renk">'+[['w',t('beyaz'),'K'],['b',t('siyah'),'k'],['r',t('rast'),'']].map(x=>'<button data-rn="'+x[0]+'" class="'+(x[0]===rn?'on':'')+'">'+(x[2]?tasSVG(x[2]):'<span style="font-size:19px;line-height:1;margin-right:3px">🎲</span>')+x[1]+'</button>').join('')+'</div><button class="ana" data-basla>'+t('basla')+'</button>');
   cizK();$('kutu').onclick=e=>{const a=e.target.closest('[data-rk]'),b=e.target.closest('[data-rn]'),c=e.target.closest('[data-basla]'),d=e.target.closest('[data-sv]'),k=e.target.closest('[data-kr]'),u=e.target.closest('[data-su]');if(u){su=+u.dataset.su;yaz('satranc_sure',String(su));cizK()}
     if(a){sr=a.dataset.rk;cizK()}if(d){sv=+d.dataset.sv;yaz('satranc_sv',String(sv));cizK()}if(k){kr=!kr;yaz('satranc_kar',kr?'1':'0');cizK()}if(b){rn=b.dataset.rn;yaz('satranc_renk',rn);cizK()}
     if(c){$('perde').classList.remove('ac');$('kutu').onclick=null;yeniOyun(sr,rn,sv)}}}
@@ -390,7 +392,7 @@ function kurallar(){perde('<h2>'+t('kural')+'</h2><div style="text-align:left;fo
 function metin(){document.documentElement.lang=L;$('tBas').textContent=t('bas');$('tGeri').textContent=t('geri');$('tIp').textContent=t('ip');$('tYeni').textContent=t('yeni');document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇')}
 /* ---- etkileşim: dokun ya da sürükle ---- */
 let sur=null;
-$('tahta').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(!k)return;const i=+k.dataset.k;const s=O.s;
+$('tahta').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(!k||animVar)return;const i=+k.dataset.k;const s=O.s;
   if(s.b[i]&&(s.b[i]===s.b[i].toUpperCase())===(O.ben==='w')&&s.renk===O.ben&&!O.bitti&&!dusun){const tekrar=secili===i;if(!tekrar)sec(i);const el=$('tahta').querySelector('.tas[data-i="'+i+'"]');if(el){sur={i,el,x:e.clientX,y:e.clientY,hareket:false,pid:e.pointerId,tekrar}}}
   else sec(i)});
 addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.pid)return;const dx=e.clientX-sur.x,dy=e.clientY-sur.y;if(!sur.hareket&&Math.hypot(dx,dy)<6)return;sur.hareket=true;sur.el.classList.add('surukle');sur.el.style.transform='translate('+dx+'px,'+dy+'px) scale(1.15)'});
@@ -405,7 +407,7 @@ $('perde').addEventListener('click',e=>{if(e.target===$('perde')&&!$('kutu').que
 $('geriB').onclick=geriAl;$('ileriB').onclick=ileriAl;$('ipB').onclick=ipucu;$('yeniB').onclick=rakipSec;$('menu').onclick=menu;
 addEventListener('resize',()=>{boyut();ciz()});
 document.querySelector('.alt-sat').prepend($('altB'));temaUygula();metin();boyut();
-(function(){const k='satranc_yb_'+new Date().getFullYear();if(!donemYilbasi()||temaK()==='yilbasi'||al(k,''))return;
+(function(){const k='satranc_yb_'+new Date().getFullYear();if(!donemYilbasi()||temaK()==='yilbasi'||al(k,''))return;{const kn=+al(k+'_n',0)||0;if(kn>=2)return;yaz(k+'_n',String(kn+1))}
   const b=document.createElement('div');b.id='ybBant';setTimeout(()=>{try{b.remove()}catch(_){}},7000);$('tahta').addEventListener('pointerdown',()=>{try{b.remove()}catch(_){}},{once:true});b.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);z-index:45;background:#fbf8f2;color:#1d2422;border-radius:999px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgb(0 0 0/.45);font-weight:700;font-size:14px;white-space:nowrap';
   b.innerHTML='<span>🎄 '+(L==='tr'?'Yılbaşı tahtası hazır':'New Year board is ready')+'</span><button style="background:#8e1f26;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800">'+(L==='tr'?'Dene':'Try')+'</button><button aria-label="Kapat" style="padding:4px 8px;color:#8a8f88">✕</button>';
   const [dene,kap]=b.querySelectorAll('button');dene.onclick=()=>{yaz('satranc_tema','yilbasi');temaUygula();yaz(k,'1');b.remove()};kap.onclick=()=>{yaz(k,'1');b.remove()};

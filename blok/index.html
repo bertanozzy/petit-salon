@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Blok 9">
 <meta name="theme-color" content="#eef2f8">
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../yazi/fonts.css">
 <style>
 /* VOICE: sakin, odaklı, tatmin edici; tek kişilik blok bulmaca
    IDEA: 9x9 tahta, 3x3 kutular; satır, sütun ya da kutu dolunca patlar
@@ -193,7 +193,7 @@ function yerlestir(s,pi,r,c){{const sn=seriIsle('blok');if(sn)setTimeout(()=>mes
   const bl=bolgeler(G);
   if(bl.length){const tum=new Set(bl.flat());SR++;const KB=[0,18,54,108,180],n=bl.length,taban=n<5?KB[n]:180+36*(n-4),SC=[1,1,1.5,2,2.5][Math.min(SR,4)],kaz=Math.round(taban*SC);P+=kaz;gorevIlerle('kombo',n);gorevIlerle('seri',SR);gorevIlerle('patlat',n,true);gorevIlerle('puan',P);
     Ses.cal(n>=2||SR>1?'kombo':'temiz');ciz();const tb=$('tahta').children;tum.forEach(i=>tb[i].classList.add('gid'));
-    setTimeout(()=>{tum.forEach(i=>G[i]=0);ciz();sonra()},430);
+    tum.forEach(i=>G[i]=0);setTimeout(()=>{if(!sur)ciz()},430);sonra();
     {const tb2=$('tahta').getBoundingClientRect();setTimeout(()=>ucan(tb2.left+tb2.width/2,tb2.top+tb2.height*.35,'+'+kaz,1),250)}
     mesaj(bl.length>=3?t('muhtesem'):bl.length===2?t('super'):(SR>1?t('kombo')+' ×'+SR:t('harika')),'+'+kaz);
     $('puan').classList.remove('parla');void $('puan').offsetWidth;$('puan').classList.add('parla');

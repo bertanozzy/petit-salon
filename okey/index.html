@@ -7,7 +7,7 @@
 <link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1f5e3b">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../yazi/fonts.css">
 <style>
 /* VOICE: kahvehane masası, sakin ve sıcak
    IDEA: yeşil çuha masa, ahşap ıstaka, fildişi taşlar
@@ -183,15 +183,18 @@ body.kolayMod .alt{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kb-bit{background:linear-gradient(#3ccf7a,#1f9d55);box-shadow:0 4px 0 #157a40;animation:kbParla 1.2s ease-in-out infinite}
 @keyframes kbParla{50%{filter:brightness(1.15)}}
 .kb-vaz{flex:.8;font-size:15px}
+.kb-oner{flex:none;padding:8px 14px;font-size:15px;background:linear-gradient(#6b4a26,#4e3318)}
+.kb-oner b{white-space:nowrap}
+@media (orientation:portrait) and (max-height:720px){.masa{min-height:min(300px,36vh)}.oy .av{width:40px;height:40px}.oy .ad{font-size:11px}.masa .t{--tw:30px;--th:42px}}
 .kb-t{width:36px;height:48px;flex:none;--tw:36px;--th:48px;display:block}.kb-t .t{width:100%;height:100%;position:relative;font-size:22px}
 .kb-ik{position:relative;width:34px;height:44px;flex:none}.kb-ik i{position:absolute;inset:0;border-radius:6px;background:linear-gradient(#fdf9ef,#e6dbbf);box-shadow:0 2px 0 #c9b98f}.kb-ik i+i{transform:translate(4px,-4px)}
 .kb-not{flex:1;display:flex;align-items:center;justify-content:center;border-radius:18px;background:rgb(0 0 0/.25);color:#fff;font:700 18px Rubik,sans-serif;text-align:center;padding:8px 12px}
 .kb-bek{color:#ffe9a8;font-weight:600}
 body.kolayMod .t.sec{transform:translateY(-10px)}
-.t.yeni{animation:yeniT 1s ease-in-out 3}
+.t.yeni{box-shadow:inset 0 1px 0 #fff,0 0 0 3px #7ee0a0}
 @keyframes yeniT{50%{box-shadow:inset 0 1px 0 #fff,0 0 0 3px #7ee0a0,0 0 16px #7ee0a0}}
 body.kolayMod #bilgi{font-size:17px}
-@media (orientation:landscape) and (max-height:500px){body.kolayMod .kolay{position:absolute;right:calc(var(--sr,0px) + 8px);top:6px;width:200px;flex-direction:column;z-index:7;min-height:0}body.kolayMod .kb-b,body.kolayMod .kb-not{min-height:56px;font-size:16px;flex:none}body.kolayMod .alt{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:500px){body.kolayMod .kolay{position:absolute;right:calc(var(--sr,0px) + 8px);top:6px;width:200px;flex-direction:column;z-index:7;min-height:0}body.kolayMod .kb-b,body.kolayMod .kb-not{min-height:56px;font-size:16px;flex:none}body.kolayMod .alt{grid-template-columns:1fr}body.kolayMod .masa{right:calc(var(--sr,0px) + 216px)}}
 @media (orientation:portrait){body.kolayMod .istaka{--th:calc(var(--tw)*1.9)}body.kolayMod .istaka .t{font-size:calc(var(--tw)*.78);padding-top:calc(var(--th)*.16)}}
 body.kolayMod .istaka .t.sec{box-shadow:inset 0 1px 0 #fff,0 0 0 3px #ffd84a,0 0 0 6px rgb(255 216 74/.35),0 12px 14px rgb(0 0 0/.35)}
 </style>
@@ -381,7 +384,7 @@ function ciz(){
       h='<button class="kb-b kb-deste" data-kb="yigin"><span class="kb-ik"><i></i><i></i></span><b>'+(tr?'Desteden çek':'Draw from deck')+'</b></button>'+
         '<button class="kb-b kb-sol" data-kb="sol"'+(son?'':' disabled')+'><span class="kb-t">'+(son?tasHtml(son):'')+'</span><b>'+(son?(tr?'Yerdekini al':'Take this tile'):(tr?'Yerde taş yok':'No tile'))+'</b></button>'}
     else if(G.sira===0&&G.faz==='at'){
-      if(secId==null)h='<div class="kb-not">'+(tr?'Atmak istediğin taşa dokun · yeni çektiğin taş yeşil yanıyor':'Tap the tile to discard · your new tile glows green')+'</div>';
+      if(secId==null)h='<div class="kb-not">'+(tr?'Atacağın taşa dokun · yeni taş yeşil':'Tap a tile to discard · new one glows green')+'</div>'+'<button class="kb-b kb-oner" data-kb="oner"><b>💡 '+(tr?'Ne atayım?':'Suggest')+'</b></button>';
       else{const x=tasBul(secId),bt=x&&bitti(G.el[0].filter(y=>y!==x));
         h='<button class="kb-b kb-at" data-kb="at"><span class="kb-t">'+(x?tasHtml(x):'')+'</span><b>'+(tr?'Bu taşı at':'Discard this tile')+'</b></button>'+
           (bt?'<button class="kb-b kb-bit" data-kb="bitir"><b>'+(tr?'Bitir! 🎉':'Finish! 🎉')+'</b></button>':'<button class="kb-b kb-vaz" data-kb="vaz"><b>'+(tr?'Vazgeç':'Cancel')+'</b></button>')}}
@@ -422,7 +425,7 @@ addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.pid)return;sur.lx=
   document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
 function hedefBul(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const sl=el.closest('.sl');if(sl)return {sl:+sl.dataset.sl,el:sl};
   if(el.closest('.orta'))return {orta:true,masa:true};if(el.closest('.masa'))return {masa:true};return null}
-const UC=()=>innerHeight>innerWidth&&innerWidth<700&&localStorage.getItem('okey_3sira')!=='0';
+const UC=()=>innerHeight>innerWidth&&innerWidth<700&&localStorage.getItem('okey_3sira')==='1';
 function SATIRLAR(){return UC()?[[0,8],[9,17],[18,25]]:[[0,12],[13,25]]}
 function satirOf(b){return SATIRLAR().find(([a,z])=>b>=a&&b<=z)||[0,25]}
 function yerDegis(id,b){const R=G.ras,a=R.indexOf(id);if(a<0||a===b)return;R[a]=null;
@@ -458,7 +461,7 @@ let cekAni=true;function cekBirak(x,y){const c=cs;cs=null;hay.classList.remove('
 addEventListener('pointerup',e=>{if(cs&&e.pointerId===cs.pid)cekBirak(e.clientX,e.clientY)});
 addEventListener('pointercancel',()=>{if(cs)cekBirak(cs.lx??cs.x,cs.ly??cs.y)});
 $('masa').addEventListener('click',e=>{if(e.target.closest('#gstB'))gosterYap(0)});
-$('at').onclick=()=>{if(secId!=null)at(secId,false)};$('kolay').addEventListener('click',e=>{const b=e.target.closest('[data-kb]');if(!b||b.disabled)return;const k=b.dataset.kb;if(k==='yigin')cek('yigin');else if(k==='sol')cek('sol');else if(k==='at'){if(secId!=null)at(secId,false)}else if(k==='bitir'){if(secId!=null)at(secId,true)}else if(k==='vaz'){secId=null;ciz()}});
+$('at').onclick=()=>{if(secId!=null)at(secId,false)};$('kolay').addEventListener('click',e=>{const b=e.target.closest('[data-kb]');if(!b||b.disabled)return;const k=b.dataset.kb;if(k==='yigin')cek('yigin');else if(k==='sol')cek('sol');else if(k==='at'){if(secId!=null)at(secId,false)}else if(k==='bitir'){if(secId!=null)at(secId,true)}else if(k==='vaz'){secId=null;ciz()}else if(k==='oner'){try{if(G.sira===0&&G.faz==='at'&&!G.bitti){const o=botAt(G.el[0],0);if(o&&o.x){secId=o.x.id;ciz();if(o.bit)tost(L==='tr'?'Bu taşla bitiriyorsun!':'You can finish with this tile!')}}}catch(_){}}});
 $('bitir').onclick=()=>{if(secId!=null)at(secId,true)};
 $('dizS').onclick=()=>seriDiz(false);$('dizC').onclick=ciftDiz;
 $('yeni').onclick=()=>{perde('<h2>'+t('yeni')+'?</h2><button data-yeni>'+t('yeni')+'</button>')};
@@ -480,7 +483,7 @@ function donemTema(){const d=new Date(),ay=d.getMonth()+1,g=d.getDate();for(cons
 function temaUygula(){const k=al('okey_tema','yesil'),t=TEMA[k]||TEMA.yesil,r=document.documentElement.style;
   r.setProperty('--c1',t.c[0]);r.setProperty('--c2',t.c[1]);r.setProperty('--c3',t.c[2]);r.setProperty('--ahsap',t.a);r.setProperty('--desen',t.d||'none')}
 temaUygula();
-(function(){const dn=donemTema(),cur=al('okey_tema','yesil'),k='okey_oneri_'+dn+'_'+new Date().getFullYear();if(!dn||cur===dn||al(k,''))return;
+(function(){const dn=donemTema(),cur=al('okey_tema','yesil'),k='okey_oneri_'+dn+'_'+new Date().getFullYear();if(!dn||cur===dn||al(k,''))return;const kn=+al(k+'_n',0)||0;if(kn>=2)return;yaz(k+'_n',String(kn+1));
   const b=document.createElement('div');b.id='ybBant';const yat=innerWidth>innerHeight&&innerHeight<=520;b.style.cssText='position:fixed;'+(yat?'left:calc(env(safe-area-inset-left) + 120px);top:calc(env(safe-area-inset-top) + 10px);transform:none;font-size:12.5px!important;':'left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%);')+'z-index:45;background:#fff;color:#152033;border-radius:999px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgb(0 0 0/.3);font-weight:700;font-size:14px;white-space:nowrap';
   const t=TEMA[dn];b.innerHTML='<span>'+(dn==='yilbasi'?'🎄 ':'✨ ')+(L==='tr'?t.tr+' masası hazır':t.en+' table is ready')+'</span><button style="background:'+t.c[1]+';color:#fff;border-radius:999px;padding:7px 14px;font-weight:800">'+(L==='tr'?'Dene':'Try')+'</button><button aria-label="Kapat" style="padding:4px 8px;color:#8a93a3">✕</button>';
   const [dene,kap]=b.querySelectorAll('button');dene.onclick=()=>{yaz('okey_tema',dn);temaUygula();yaz(k,'1');b.remove()};kap.onclick=()=>{yaz(k,'1');b.remove()};
