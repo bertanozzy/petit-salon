@@ -32,7 +32,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 </style>
 <style id="ponCss">
 body.gercekKedi .serit{height:0;margin:0}body.gercekKedi .serit::before{display:none}
-body.gercekKedi #gercek{position:absolute;right:auto;bottom:auto;left:var(--gx,60%);top:var(--gt,140px);width:104px;height:118px;z-index:40;transition:opacity .5s ease,left var(--gs,0s) linear,top var(--gs,0s) ease-in-out}
+body.gercekKedi #gercek{position:absolute;right:auto;bottom:auto;left:var(--gx,60%);top:var(--gt,140px);width:var(--cw,104px);height:var(--ch,118px);z-index:40;transition:opacity .5s ease,left var(--gs,0s) linear,top var(--gs,0s) ease-in-out}
 #gercek .gr-ic img{opacity:0;transition:opacity .35s ease;transform:none;animation:none}
 #gercek[data-poz=ot] .p-ot,#gercek[data-poz=yr] .p-yr,#gercek[data-poz=ye] .p-ye,#gercek[data-poz=oy] .p-oy{opacity:1}
 #gercek[data-poz=ot] .p-ot{animation:nefes 3.6s ease-in-out infinite}
@@ -573,10 +573,10 @@ function kiloResim(src,kg,cb){const kova=Math.round(kg/5)*5,key=src+'|'+kova;if(
 function kiloUygula(){const kg=kiloKg();document.querySelectorAll('img[data-ks]').forEach(e=>{kiloResim(e.dataset.ks,kg,u=>{if(u){e.src=u;e.classList.add('kilolu')}})})}
 (function(){const e=document.getElementById('gercek');if(!e)return;document.body.appendChild(e);gercekKur();const tr=()=>L==='tr';e.dataset.poz='ot';
  const bal=document.getElementById('grBal');const de=(m,ms)=>{bal.textContent=m;bal.classList.add('ac');clearTimeout(de.t);de.t=setTimeout(()=>bal.classList.remove('ac'),ms||2600)};
- const CW=104,CH=118;let poz='ot',meşgul=false;const pz=p=>{poz=p;e.dataset.poz=p};
+ let CW=104,CH=118;const boy=()=>{const k=Math.min(innerWidth,innerHeight)>=600?1.7:1.35;CW=Math.round(104*k);CH=Math.round(118*k);e.style.setProperty('--cw',CW+'px');e.style.setProperty('--ch',CH+'px')};boy();let poz='ot',meşgul=false;const pz=p=>{poz=p;e.dataset.poz=p};
  /* Ponçik ekranın "dışından": kartların, başlıkların üstüne oturur, aralarında yürür, zıplar */
  const duraklar=()=>{const out=[],sy=scrollY,sx=scrollX,vw=document.documentElement.clientWidth;document.querySelectorAll('.ic .oyun,.ic h2,.selam,.ust h1,#tBas').forEach(k=>{const r=k.getBoundingClientRect();if(!r.width||r.width<CW+20)return;
-   const y=r.top+sy;if(r.top<70||r.top>innerHeight-30)return;const x0=Math.max(4,r.left+sx+4),x1=Math.min(vw-CW-6,r.right+sx-CW-4);if(x1<x0)return;out.push({x0,x1,y})});return out};
+   const y=r.top+sy;if(r.top-CH<58||r.top>innerHeight-30)return;const x0=Math.max(4,r.left+sx+4,r.right+sx-CW-r.width*.42),x1=Math.min(vw-CW-6,r.right+sx-CW-4);if(x1<x0)return;out.push({x0,x1,y})});return out};
  const yer=()=>({x:parseFloat(e.style.getPropertyValue('--gx'))||0,t:parseFloat(e.style.getPropertyValue('--gt'))||0});
  const koy=(x,t,s)=>{e.style.setProperty('--gs',(s||0)+'s');e.style.setProperty('--gx',Math.round(x)+'px');e.style.setProperty('--gt',Math.round(t)+'px');e.classList.toggle('solBal',x<150)};
  const ilkYer=()=>{const d=duraklar();if(d.length){const k=d[Math.min(1,d.length-1)];koy(k.x1,k.y-CH+8,0)}else koy(document.documentElement.clientWidth-CW-12,scrollY+120,0)};
@@ -594,7 +594,7 @@ function kiloUygula(){const kg=kiloKg();document.querySelectorAll('img[data-ks]'
   pz('oy');de(tr()?'Mrrrr ♥':'Purrr ♥',2200);clearTimeout(e._oy);e._oy=setTimeout(()=>{if(poz==='oy')pz('ot')},3200)};
  let sonTok=null;const mamaBak=()=>{try{const t=window.Ortak.bakim().tok;if(sonTok!=null&&t>sonTok+2&&!meşgul){pz('ye');de(tr()?'Nom nom…':'Nom nom…',2600);clearTimeout(e._ye);e._ye=setTimeout(()=>{if(poz==='ye')pz('ot')},7000)}sonTok=t}catch(_){}};
  setInterval(mamaBak,1500);
- addEventListener('resize',()=>{clearTimeout(e._rz);e._rz=setTimeout(ilkYer,300)});
+ addEventListener('resize',()=>{clearTimeout(e._rz);e._rz=setTimeout(()=>{boy();ilkYer()},300)});
  setTimeout(ilkYer,400);
  const dongu=()=>{if(!document.hidden&&!e.hidden&&!document.querySelector('.ilk')&&!e.classList.contains('secili')&&poz!=='ye'){const T=tr();let m='';try{const bk=window.Ortak.bakim();if(bk.tok<30)m=T?'Mama saati geçti…':'Is it dinner time?';else if(bk.mut<30)m=T?'Biraz sev beni.':'Pet me a little.'}catch(_){}
    const r=Math.random();if(m&&r<.4)uyan(m);else if(r<.75)hareket();else uyan(T?['Hangi oyunu oynasak?','Bir el Okey?','Günün kelimesini buldun mu?','Satranç mı?','Ben buradan izliyorum.'][Math.floor(Math.random()*5)]:'Which game today?')}
