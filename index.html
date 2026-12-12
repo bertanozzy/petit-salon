@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 <g class="kol"><rect x="194" y="398" width="12" height="50" rx="6" fill="#ddd"/><circle cx="200" cy="396" r="22" fill="#ff3b3b"/><circle cx="193" cy="389" r="7" fill="#fff" opacity=".5"/></g>
 <circle class="bt1" cx="290" cy="420" r="17" fill="#2ee6ff"/><circle class="bt2" cx="336" cy="408" r="17" fill="#ffd84a"/>
 </svg><h1 id="tBas">Pöti Salon</h1><button class="yu" id="para"><i class="sk"></i><span id="paraN">0</span></button><button class="yu ik-b" id="sesB" aria-label="Ses"><svg class="ic-ses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="dalga" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="kapa" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="yu ik-b" id="ayarB" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-  <div class="selam" id="selam"></div><div class="serit" id="serit"><div id="gercek" hidden><div class="gz-bal" id="grBal"></div><div class="gr-ic"><img class="uy" src="kedi-uyku.png" alt=""><img class="ua" src="kedi-uyanik.png" alt=""></div><button class="gr-bk" id="grBk">Bakım ›</button></div><div id="gezgin" aria-label="Evcil hayvanın"><div class="gz-bal" id="gzBal"></div><div class="av" id="benAv"></div></div></div><div class="ben"><b id="benAd"></b><small id="tSec">Dokun: besle, tara, giydir</small><div class="bar3" id="bar3"></div><div class="suru" id="suru"></div></div>
+  <div class="selam" id="selam"></div><div class="serit" id="serit"><div id="gercek" hidden><div class="gz-bal" id="grBal"></div><div class="gr-ic"><img class="uy" src="kedi-uyku.png" data-ks="kedi-uyku.png" alt=""><img class="ua" src="kedi-uyanik.png" data-ks="kedi-uyanik.png" alt=""></div><button class="gr-bk" id="grBk">Bakım ›</button></div><div id="gezgin" aria-label="Evcil hayvanın"><div class="gz-bal" id="gzBal"></div><div class="av" id="benAv"></div></div></div><div class="ben"><b id="benAd"></b><small id="tSec">Dokun: besle, tara, giydir</small><div class="bar3" id="bar3"></div><div class="suru" id="suru"></div></div>
 </section>
 
 <style>
@@ -272,6 +272,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 #gercek{position:absolute;right:8%;bottom:2px;width:124px;height:102px;cursor:pointer;z-index:2}
 #gercek img{position:absolute;left:0;bottom:0;width:100%;height:auto;transition:opacity .6s ease;filter:drop-shadow(0 8px 8px rgb(30 25 20/.22));transform-origin:50% 100%}
 #gercek .uy{animation:nefes 3.6s ease-in-out infinite}
+#gercek img.kilolu,.ev-pet.gercek-ev img.kilolu{width:124%;max-width:none;margin-left:-12%}#gercek img.kilolu{left:-12%;margin-left:0}
 #gercek .ua{opacity:0}
 #gercek.uyanik .uy{opacity:0}#gercek.uyanik .ua{opacity:1}
 @keyframes nefes{0%,100%{transform:scale(1,1)}45%{transform:scale(1.012,1.028)}}
@@ -403,7 +404,7 @@ function evcilAc(sek){evSek=sek||'bakim';$('evc').classList.add('ac');evCiz()}
 function evCiz(anim){const O=window.Ortak,d=O.durum(),b=O.bakim(),e=EV[L];
   const kg=b.kilo==null?50:b.kilo;const ruh=b.tok<30?e.acik:kg>75?(L==='tr'?'Biraz fazla yedi, oynamak lazım':'Ate a bit too much'):kg<30?(L==='tr'?'Zayıfladı, besle!':'Getting thin, feed me!'):b.tem<30?e.kirli:b.mut<30?e.uzgun:e.iyi;
   let h='<div class="ev-ust"><button class="ev-x" data-evx aria-label="'+e.kapat+'">✕</button><span class="ev-para"><i class="sk"></i>'+O.altin()+'</span></div>'+(()=>{const l=O.hayvanlar?O.hayvanlar():[];return '<div class="ev-hs">'+l.map(x=>'<button data-hsec="'+x.id+'" class="'+(x.aktif?'on':'')+'"><i>'+miniAv(x)+'</i>'+((x.ad||O.HAYVAN[x.d.hayvan][L==='tr'?0:1]).replace(/[<>&]/g,''))+'</button>').join('')+(l.length<6?'<button data-hekle>＋ '+(L==='tr'?'Yeni':'New')+'</button>':'')+'</div>'})()+
-    '<div class="ev-sahne'+(al('salon_arka','')?' foto" style="background-image:url('+al('salon_arka','')+')':'')+'"><div class="ev-pet'+(anim?' '+anim:'')+(gercekMi()?' gercek-ev':'')+'" data-evpet>'+(gercekMi()?'<img src="kedi-uyanik.png" alt="">':canli(d))+'</div><div class="ev-ad">'+(al('salon_evcil','')||KAR[HMAP[d.hayvan]||'tarcin'].ad).replace(/[<>&]/g,'')+'</div><div class="ev-ruh">'+ruh+'</div></div>'+
+    '<div class="ev-sahne'+(al('salon_arka','')?' foto" style="background-image:url('+al('salon_arka','')+')':'')+'"><div class="ev-pet'+(anim?' '+anim:'')+(gercekMi()?' gercek-ev':'')+'" data-evpet>'+(gercekMi()?'<img src="kedi-uyanik.png" data-ks="kedi-uyanik.png" alt="">':canli(d))+'</div><div class="ev-ad">'+(al('salon_evcil','')||KAR[HMAP[d.hayvan]||'tarcin'].ad).replace(/[<>&]/g,'')+'</div><div class="ev-ruh">'+ruh+'</div></div>'+
     ((d.hayvan==='kedi'||d.hayvan==='kopek')&&!gercekMi()?'<div class="kd-panel"><span class="kd-etk">'+(L==='tr'?'Duruş':'Pose')+'</span><div class="kd-seg">'+[['otur','🪑',L==='tr'?'Otur':'Sit'],['keyif','🛋️',L==='tr'?'Keyif':'Lounge'],['uzan','😴',L==='tr'?'Uzan':'Lie']].map(x=>'<button data-kpoz="'+x[0]+'" class="'+(al('kd_poz','otur')===x[0]?'on':'')+'">'+x[1]+' '+x[2]+'</button>').join('')+'</div><span class="kd-etk">'+(L==='tr'?'Hareket':'Move')+'</span><div class="kd-har">'+[['esne','🥱',L==='tr'?'Esne':'Yawn'],['gerin','🙆',L==='tr'?'Gerin':'Stretch'],['zipla','🦘',L==='tr'?'Zıpla':'Hop'],(d.hayvan==='kopek'?['mirr','🐕',L==='tr'?'Kuyruk salla':'Wag']:['mirr','😽',L==='tr'?'Mırla':'Purr'])].map(x=>'<button data-khar="'+x[0]+'"><i>'+x[1]+'</i>'+x[2]+'</button>').join('')+'</div></div>':'')+'<div class="ev-sek">'+['bakim','gor','magaza'].map(k=>'<button data-evs="'+k+'" class="'+(k===evSek?'on':'')+'">'+e[k]+'</button>').join('')+'</div><div class="ev-ic">';
   if(evSek==='bakim'){
     h+=[['tok','🍖'],['tem','🫧'],['mut','💛']].map(([k,ik])=>'<div class="ev-bar"><span>'+ik+' '+e[k]+'</span><i><b style="width:'+Math.round(b[k])+'%;background:'+(b[k]<30?'#f05a4a':b[k]<60?'#f2b33d':'#3cc07a')+'"></b></i><em>'+Math.round(b[k])+'%</em></div>').join('');
@@ -438,7 +439,7 @@ function evCiz(anim){const O=window.Ortak,d=O.durum(),b=O.bakim(),e=EV[L];
       return '<div class="ev-es'+(takili?' on':'')+'"><div class="ev-es-r">'+O.evcil(Object.assign({},d,{tak:{[x.slot]:x.id}}),'width="100%" height="100%"')+'</div><b>'+x.ad[L==='tr'?0:1]+'</b>'+
        (var_?'<button data-evtak="'+x.id+'">'+(takili?e.cik:e.tak)+'</button>':'<button data-eval="'+x.id+'" class="fiyat"'+(O.altin()<x.f?' disabled':'')+'>'+x.f+' 🪙</button>')+'</div>'}).join('')+'</div>';
   }
-  $('evk').innerHTML=h+'</div>'}
+  $('evk').innerHTML=h+'</div>';kiloUygula()}
 function kalp(ik){const s=document.querySelector('.ev-sahne');if(!s)return;for(let i=0;i<6;i++){const k=document.createElement('span');k.className='ev-kalp';k.textContent=ik;k.style.left=(30+Math.random()*40)+'%';k.style.animationDelay=(i*90)+'ms';s.appendChild(k);setTimeout(()=>k.remove(),1500)}}
 $('evk').addEventListener('click',ev=>{const O=window.Ortak,pp=ev.target.closest('[data-evpet]');if(pp&&window.KediDetay){kdRastgele(pp);return}const t=ev.target.closest('button');if(!t)return;const d=O.durum();
   if(t.dataset.evx!=null){$('evc').classList.remove('ac');ciz();return}
@@ -546,7 +547,20 @@ function gzSoyle(m){const b=document.getElementById(document.body.classList.cont
  setTimeout(ad,2500)})();
 
 function gercekMi(){try{return al('salon_gercek',(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?'1':'0')==='1'&&window.Ortak.durum().hayvan==='kedi'}catch(_){return false}}
-function gercekKur(){const on=gercekMi(),e=document.getElementById('gercek');document.body.classList.toggle('gercekKedi',on);if(e)e.hidden=!on}
+function gercekKur(){const on=gercekMi(),e=document.getElementById('gercek');document.body.classList.toggle('gercekKedi',on);if(e)e.hidden=!on;if(on)kiloUygula()}
+/* Ponçik'in fotoğrafı kiloya göre: gövde (sağdaki yuvarlak kısım) şişer ya da incelir, baş pek değişmez */
+const kiloOnbellek={};
+function kiloKg(){try{const k=window.Ortak.bakim().kilo;return k==null?50:k}catch(_){return 50}}
+function kiloResim(src,kg,cb){const kova=Math.round(kg/5)*5,key=src+'|'+kova;if(kiloOnbellek[key])return cb(kiloOnbellek[key]);
+  const im=new Image();im.onload=()=>{try{const W=im.naturalWidth,H=im.naturalHeight,PX=Math.round(W*.12),PY=Math.round(H*.1),OW=W+2*PX,OH=H+PY;
+    const c0=document.createElement('canvas');c0.width=W;c0.height=H;const x0=c0.getContext('2d');x0.drawImage(im,0,0);const sd=x0.getImageData(0,0,W,H).data;
+    const c=document.createElement('canvas');c.width=OW;c.height=OH;const x=c.getContext('2d'),od=x.createImageData(OW,OH),o=od.data;
+    const a=(kova-50)/50*(kova>50?.26:.2),cx=W*.63,cy=H*.55,R=W*.52,hx=W*.22,hy=H*.33;
+    for(let y=0;y<OH;y++)for(let X=0;X<OW;X++){let sx=X-PX,sy=y-PY;const dx=sx-cx,dy=sy-cy,d=Math.sqrt(dx*dx+dy*dy)/R;
+      if(d<1){const hd=Math.hypot(sx-hx,(sy-hy)*1.2)/(W*.26),w=Math.min(1,Math.max(0,(hd-.55)/.6));const tabanY=Math.min(1,Math.max(0,(H*.97-sy)/(H*.25)));const k=1-a*w*(1-d*d)*(.35+.65*tabanY);sx=cx+dx*k;sy=cy+dy*k}
+      const ix=Math.round(sx),iy=Math.round(sy);if(ix<0||iy<0||ix>=W||iy>=H)continue;const si=(iy*W+ix)*4,oi=(y*OW+X)*4;o[oi]=sd[si];o[oi+1]=sd[si+1];o[oi+2]=sd[si+2];o[oi+3]=sd[si+3]}
+    x.putImageData(od,0,0);const u=c.toDataURL('image/png');kiloOnbellek[key]=u;cb(u)}catch(_){cb(null)}};im.src=src}
+function kiloUygula(){const kg=kiloKg();document.querySelectorAll('img[data-ks]').forEach(e=>{kiloResim(e.dataset.ks,kg,u=>{if(u){e.src=u;e.classList.add('kilolu')}})})}
 (function(){const e=document.getElementById('gercek');if(!e)return;gercekKur();const tr=()=>L==='tr';
  const bal=document.getElementById('grBal');const de=(m,ms)=>{bal.textContent=m;bal.classList.add('ac');clearTimeout(de.t);de.t=setTimeout(()=>bal.classList.remove('ac'),ms||2600)};
  const yerAyar=()=>{const r=e.getBoundingClientRect(),sw=(document.getElementById('serit')||{}).clientWidth||innerWidth,x=parseFloat(getComputedStyle(e).left)||0;e.classList.toggle('solBal',x<140);};
