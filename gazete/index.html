@@ -172,7 +172,20 @@ $('buyut').onclick=()=>zoomla(z*1.5);$('kucult').onclick=()=>zoomla(z/1.5);
 /* ---------- seçim ---------- */
 function sec(i,yon){const x=P.H[i];if(P.G[i]==='#')return;let n=yon?x.d:x.s;if(n==null)n=yon?x.s:x.d;if(n==null)return;
   secW=n;imlec=i;S.yon=P.W[n].d;S.im=i;vurgula()}
+/* iki kez dokun: seçili kelimeyi (soru kutusuyla) ekrana sığacak kadar büyüt; yine iki kez dokununca geri */
+let sonDok={t:0,i:-1},kelZoom=null;
+function kelimeBuyut(n){const w=P.W[n];if(!w)return;const a=$('alan');
+  if(kelZoom===n&&z>1.05){kelZoom=null;zoomla(1);return}
+  const hs=[w.ip,...w.ix];const rs=hs.map(i=>Math.floor(i/P.C)),cs=hs.map(i=>i%P.C);
+  const nr=Math.max(...rs)-Math.min(...rs)+1,nc=Math.max(...cs)-Math.min(...cs)+1;
+  const aw=a.clientWidth-16,ah=a.clientHeight-16;let yz=Math.min(aw/(nc*(taban+1)),ah/(nr*(taban+1)))*.96;yz=Math.max(1,Math.min(4.5,yz));
+  z=yz;uygula();yaz('gz_z',String(z));kelZoom=n;
+  const e1=hucre(hs[0]),e2=hucre(hs[hs.length-1]);if(!e1||!e2)return;const ar=a.getBoundingClientRect(),r1=e1.getBoundingClientRect(),r2=e2.getBoundingClientRect();
+  const cx=(r1.left+r2.right)/2-ar.left,cy=(r1.top+r2.bottom)/2-ar.top;a.scrollLeft+=cx-a.clientWidth/2;a.scrollTop+=cy-a.clientHeight/2}
 $('izg').addEventListener('click',e=>{if(!P||S.bitti&&!S.inc)return;const el=e.target.closest('[data-i]');if(!el)return;const i=+el.dataset.i;
+  const simdi=Date.now(),cift=simdi-sonDok.t<350&&sonDok.i===i;sonDok={t:cift?0:simdi,i};
+  if(cift&&P.G[i]==='#'){const ip=e.target.closest('.ip');const n=ip?+ip.dataset.w:(P.H[i].s??P.H[i].d);if(n!=null){kelimeSec(n);kelimeBuyut(n)}return}
+  if(cift&&secW!=null){kelimeBuyut(secW);return}
   if(P.G[i]!=='#'){if(i===imlec){const x=P.H[i];if(x.s!=null&&x.d!=null){sec(i,!S.yon);return}}sec(i,S.yon);return}
   const ip=e.target.closest('.ip');const n=ip?+ip.dataset.w:(P.H[i].s??P.H[i].d);if(n==null)return;kelimeSec(n)});
 function kelimeSec(n){const w=P.W[n];sec(w.ix.find(i=>!S.gir[i])??w.ix[0],w.d)}
