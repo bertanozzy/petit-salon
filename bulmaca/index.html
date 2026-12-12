@@ -326,7 +326,7 @@ bilge:{ad:'Bilge',tur:'baykuş',svg:'<svg viewBox="0 0 64 64"><defs><radialGradi
 dede:{ad:'Kaptan',tur:'kaplumbağa',svg:'<svg viewBox="0 0 64 64"><defs><radialGradient id="gK" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9fdc7c"/><stop offset="1" stop-color="#4f9a3c"/></radialGradient></defs><ellipse cx="32" cy="38" rx="23" ry="22" fill="url(#gK)"/><path d="M12 22c4-12 36-12 40 0l-2 4H14z" fill="#1f4fa8"/><rect x="10" y="24" width="44" height="5" rx="2.5" fill="#173d84"/><path d="M28 15h8l-4 5z" fill="#ffc72c"/><ellipse cx="22" cy="38" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="42" cy="38" rx="6.5" ry="7.5" fill="#fff"/><circle cx="23" cy="39" r="4.6" fill="#5a3a20"/><circle cx="43" cy="39" r="4.6" fill="#5a3a20"/><circle cx="23" cy="39.5" r="2.6" fill="#111"/><circle cx="43" cy="39.5" r="2.6" fill="#111"/><circle cx="24.6" cy="36.6" r="1.6" fill="#fff"/><circle cx="44.6" cy="36.6" r="1.6" fill="#fff"/><path d="M24 50q8 6 16 0" stroke="#2f5e24" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="47" rx="3.5" ry="2.2" fill="#ff9aa8" fill-opacity=".5"/><ellipse cx="50" cy="47" rx="3.5" ry="2.2" fill="#ff9aa8" fill-opacity=".5"/></svg>'}
 };
 try{if(window.Ortak){const _d=Ortak.durum(),_k={kedi:'tarcin',kuzu:'pamuk',tilki:'lokum',baykus:'bilge',kaplumbaga:'dede',kopek:'tarcin'}[_d.hayvan];if(_k&&KAR[_k]){KAR[_k]=Object.assign({},KAR[_k],{svg:Ortak.avatar(_d)})}}}catch(_e){}
-const RAKIP={iki:{k:'p2',adim:0,hata:0,insan:true},yok:null,pamuk:{k:'pamuk',adim:2,hata:.35},lokum:{k:'lokum',adim:3,hata:.22},bilge:{k:'bilge',adim:4,hata:.12}};
+const RAKIP={iki:{k:'p2',adim:0,hata:0,insan:true},yok:null,pamuk:{k:'pamuk',adim:2,hata:.33,akil:.15},lokum:{k:'lokum',adim:3,hata:.14,akil:.7},bilge:{k:'bilge',adim:4,hata:.06,akil:.95}};
 const SOZ={dus:['Hmm…','Dur bir düşüneyim','Bu zor bir tane','Şuna bakayım…'],bul:['Buldum!','İşte bu!','Hah!','Kolaymış'],hata:['Eyvah, yanlış!','Hay aksi!','Olmadı…'],kelime:['Kelime benim!','Tamamladım!']};
 
 const HAM=`ELMA|Amasya meyvesi
@@ -5335,7 +5335,149 @@ BESTE|Melodi
 KAMUFLE|Gizlenmiş
 ÇARK|Tekerlek
 İŞÇİLİK|Emek
-DEĞNEK|Sopa`;
+DEĞNEK|Sopa
+AF|Bağışlama
+ÖT|Safra
+UR|Tümör
+US|Akıl
+UZ|Usta, becerikli
+FA|Dördüncü nota
+LA|Altıncı nota
+RE|İkinci nota
+DO|İlk nota
+Sİ|Yedinci nota
+Mİ|Üçüncü nota
+OH|Rahatlama ünlemi
+UF|Acı ünlemi
+EH|"Fena değil" ünlemi
+HU|Uzaktan seslenme
+AB|Su (eski)
+ÖP|Yanaktan ...
+ÖR|Şişle kazak ...
+UY|Söz dinle
+EZ|Bastırıp yassıla
+OL|Var ...
+BEN|Birinci tekil şahıs
+SEN|İkinci tekil şahıs
+HER|Bütün, tüm
+HİÇ|Sıfır, yok
+HEY|Seslenme ünlemi
+SİZ|Kibar hitap zamiri
+PEK|Çok, oldukça
+KAÇ|Soru: ne kadar?
+HEM|... o, ... bu
+HOŞ|Güzel, sevimli
+BEŞ|Dörtten sonra
+KAL|Gitme!
+VAY|Şaşkınlık ünlemi
+ALO|Telefonda ilk söz
+ÇEK|Banka ödeme kâğıdı
+SIK|Seyrek değil
+BUL|Kaybettiğini ara ve ...
+ALT|Üstün zıttı
+DON|Buzlanma, ayaz
+HAY|Hayıflanma ünlemi
+TIP|Hekimlik bilimi
+TİP|Tür, örnek
+TAK|Kapı vurma sesi
+BAS|En kalın erkek sesi
+HOP|Zıplatma ünlemi
+ÇAL|Kapıyı ...
+SAY|Bir, iki, üç...
+KAY|Buzda ...
+ARİ|Arınmış, temiz
+ART|Arka
+VAZ|... geçmek
+TÜH|Pişmanlık ünlemi
+ÇAK|Kibrit ...
+AĞI|Zehir
+DUY|İşit
+AZI|Köpek dişi
+KOZ|İskambilde üstün renk
+VAH|Acıma ünlemi
+ZEN|Budist öğreti
+BOM|Patlama sesi
+EKO|Yankı
+PÜF|... noktası
+POS|Kart okuyan cihaz
+MET|Deniz kabarması
+PUF|Oturmalık minder
+CİP|Arazi aracı
+UMU|Umut
+ÇAT|Kapı ... diye açıldı
+SOM|Katıksız (... altın)
+PEŞ|Arka, iz
+BAT|Gemi ... !
+REY|Oy, görüş
+SER|Baş (... verip sır vermez)
+LOT|Parti mal
+DEM|Çayın kıvamı
+BEK|Futbolda savunmacı
+ŞAK|... diye vurdu
+ALP|Yiğit
+ZUM|Yakınlaştırma
+OHM|Direnç birimi
+LÜP|Bedava kazanç
+TAR|Telli Azeri çalgısı
+FÖY|Belge sayfası
+ŞEV|Eğim
+KUT|Uğur
+BOA|Büyük yılan
+ÇİL|Yüzde benek
+HIR|Kavga, gürültü
+BÖN|Aval
+ARŞ|İleri, marş!
+YAL|Köpek yemeği
+FIR|... dönmek
+LAL|Dilsiz
+SAV|Tez, iddia
+AHU|Ceylan
+CÜZ|Kuran bölümü
+LEH|... ve aleyh
+LİR|Antik telli çalgı
+KUP|Kadeh
+KEM|Kötü (... göz)
+TEF|Zilli vurmalı çalgı
+NİŞ|Duvar oyuğu
+DÖŞ|Göğüs
+HOL|Antre
+HAR|Alev, sıcak
+ÖRS|Demircinin tezgâhı
+FÖN|Saç kurutma
+KÖZ|Kor, ateş
+ÇİR|Kuru kayısı
+KÜR|Tedavi dönemi
+HUŞ|Beyaz kabuklu ağaç
+KOK|Bir kömür türü
+KUL|Köle
+ERK|Güç, iktidar
+ZAT|Kişi, şahıs
+TUĞ|At kuyruklu sancak
+GEZ|Dolaş
+ONS|Altın ölçüsü
+AKS|Dingil
+TÜL|Perde kumaşı
+GAF|Pot
+TAV|Uygun kıvam
+YİV|Oluk
+KEP|Mezuniyet şapkası
+KET|... vurmak
+KEF|Köpük
+YEĞ|Daha iyi
+ALG|Yosun
+JÖN|Genç aktör
+LOR|Bir peynir türü
+ÜRE|İdrardaki madde
+PUS|Hafif sis
+AST|Alt rütbeli
+ŞUA|Işın
+ARP|Büyük telli çalgı
+ÇİY|Sabah nemi
+SAC|İnce metal levha
+BÜK|Kıvır
+AGU|Bebek sesi
+MEN|Yasaklama
+KOV|Uzaklaştır`;
 const TR=s=>s.toLocaleUpperCase('tr');
 const BANKA=HAM.split('\n').map(x=>{const [k,i]=x.split('|');return {k:TR(k.trim()),i:(i||'').trim()}}).filter(x=>x.k.length>=2&&x.i);
 const FREK='AAAAAAEEEEEİİİİLLLKKKRRRRNNNNMMMUUTTTDDDSSSYYOOBBIIIZZGÇŞĞÜÖPHCV';
@@ -5349,7 +5491,7 @@ const tit=()=>{try{Ses.cal('harf');navigator.vibrate&&navigator.vibrate(12)}catc
 /* ---- Cross Up tarzı yoğun üretici: her harf yatay+dikey kelimede ---- */
 let TRIE=null;
 function trieKur(){if(TRIE)return TRIE;const root={};for(const w of BANKA){let n=root;for(const ch of w.k){n=n[ch]||(n[ch]={})}n.$=w.k}return TRIE=root}
-function yogunDene(R,C,maxBlok,maxNode,son){const T=trieKur();let node=0;const G=[];for(let r=0;r<R;r++)G.push(Array(C).fill(null));
+function yogunDene(R,C,maxBlok,maxNode,son,ik){const T=trieKur();let node=0;const G=[];for(let r=0;r<R;r++)G.push(Array(C).fill(null));
   for(let c=0;c<C;c++)G[0][c]='#';for(let r=0;r<R;r++)G[r][0]='#';
   const kul=new Set();let blok=0;const cells=[];for(let r=1;r<R;r++)for(let c=1;c<C;c++)cells.push([r,c]);
   const runH=(r,c)=>{let s='',k=c-1;while(G[r][k]!=='#'){s=G[r][k]+s;k--}return s},runV=(r,c)=>{let s='',k=r-1;while(G[k][c]!=='#'){s=G[k][c]+s;k--}return s};
@@ -5365,13 +5507,13 @@ function yogunDene(R,C,maxBlok,maxNode,son){const T=trieKur();let node=0;const G
     if(bOK)sec.splice(Math.random()<.25?0:Math.min(sec.length,2+rnd(3)),0,'#');
     for(const ch of sec){const kap=[];
       if(ch==='#'){if(h.length>=2)kap.push(hn.$);if(v.length>=2)kap.push(vn.$);blok++}else{if(sonS)kap.push(hn[ch].$);if(sonR)kap.push(vn[ch].$)}
-      if(new Set(kap).size<kap.length||kap.some(w=>kul.has(w))||(son&&kap.some(w=>w.length>2&&son.has(w))&&Math.random()<.92)){if(ch==='#')blok--;continue}
+      if(new Set(kap).size<kap.length||kap.some(w=>kul.has(w))||(son&&kap.some(w=>son.has(w)&&(w.length>2||Math.random()<.6))&&Math.random()<.92)||(ik&&kap.some(w=>w.length===2)&&Math.random()<ik)){if(ch==='#')blok--;continue}
       kap.forEach(w=>kul.add(w));G[r][c]=ch;if(rec(i+1))return true;G[r][c]=null;kap.forEach(w=>kul.delete(w));if(ch==='#')blok--}
     return false}
   return rec(0)?G:null}
 function uret(R,C){const t0=Date.now(),mb=Math.round((R-1)*(C-1)*.27);let g=null;
   let son=null;try{son=new Set(JSON.parse(localStorage.getItem('cd2_son')||'[]'))}catch(e){}
-  while(!g&&Date.now()-t0<6000)g=yogunDene(R,C,mb,25000,Date.now()-t0<1500?son:null);
+  while(!g&&Date.now()-t0<6000){const e=Date.now()-t0;g=yogunDene(R,C,mb,25000,e<1500?son:null,e<1200?.9:e<2500?.5:0)}
   if(!g)return uretEski(R,C);
   const BM=new Map(BANKA.map(w=>[w.k,w.i]));const G=Array(R*C).fill(null),W=[];
   for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=g[r][c];if(x&&x!=='#'&&x!=='X')G[r*C+c]={t:'h',h:x}}
@@ -5563,7 +5705,10 @@ function rakip(){
     if(Math.random()<rk.hata*(say?1:.6)){konus('hata');tost(KAR[rk.k].ad+' yanlış harf koydu');bitir();return}
     const bos=[];O.G.forEach((x,i)=>{if(x&&x.t==='h'&&!x.f&&!(i in O.bek)){let w=1;for(const k of kelimeleri(i))w+=hucreler(k).filter(dolu).length*2;for(let t=0;t<w;t++)bos.push(i)}});
     if(!bos.length){bitir();return}
-    const ix=bos[rnd(bos.length)],p=doldur(ix,'r');ciz();anim(ix,'yeni');if(p>1){konus('kelime');parla()}else if(!say)konus('bul');
+    let ix=bos[rnd(bos.length)];
+    if(Math.random()<(rk.akil||0)){let en=-1e9,adaylar=[];for(const i of new Set(bos)){let s=0;for(const w of kelimeleri(i)){const kal=hucreler(w).filter(j=>j!==i&&!dolu(j)).length;if(!kal)s+=10*(w.k.length+1);else if(kal===1)s-=3*w.k.length;else s+=1}
+      if(s>en){en=s;adaylar=[i]}else if(s===en)adaylar.push(i)}if(adaylar.length)ix=adaylar[rnd(adaylar.length)]}
+    const p=doldur(ix,'r');ciz();anim(ix,'yeni');if(p>1){konus('kelime');parla()}else if(!say)konus('bul');
     say++;kaydet();if(bittiMi()){kilit=false;return}
     setTimeout(adim,800);
   };
