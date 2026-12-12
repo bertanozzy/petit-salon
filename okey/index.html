@@ -418,11 +418,11 @@ $('pes').onclick=()=>{if(!G||G.bitti)return;perde('<h2>'+t('pesS')+'</h2><p>'+t(
 const hay=$('hay');let sur=null;
 $('istaka').addEventListener('pointerdown',e=>{const te=e.target.closest('.t');if(!te&&KOLAY()&&secId!=null&&!G.bitti){const sl=e.target.closest('.sl');if(sl){yerDegis(secId,+sl.dataset.sl);kaydet();ciz();tit()}return}if(!te||G.bitti)return;e.preventDefault();const id=+te.dataset.id;
   const b=te.getBoundingClientRect();hay.innerHTML=tasHtml(tasBul(id));hay.style.setProperty('--tw',b.width+'px');hay.style.setProperty('--th',b.height+'px');
-  sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId,t0:Date.now(),yo:e.pointerType==='mouse'?0:Math.round(b.height*.7+16)};hay.style.transform='translate3d('+(e.clientX-b.width/2)+'px,'+(e.clientY-b.height/2-sur.yo)+'px,0)'});
+  sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId,t0:Date.now(),yo:e.clientY-(b.top+b.height/2),xo:e.clientX-(b.left+b.width/2)};hay.style.transform='translate3d('+(e.clientX-b.width/2-sur.xo)+'px,'+(e.clientY-b.height/2-sur.yo)+'px,0)'});
 addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.pid)return;sur.lx=e.clientX;sur.ly=e.clientY;
   const _d=Math.hypot(e.clientX-sur.x,e.clientY-sur.y);if(!sur.akti&&(KOLAY()?(_d>24||(_d>14&&Date.now()-sur.t0>160)):_d>8)){sur.akti=true;hay.classList.add('ac');sur.el.classList.add('kalk')}
-  if(!sur.akti)return;hay.style.transform='translate3d('+(e.clientX-sur.w/2)+'px,'+(e.clientY-sur.h/2-sur.yo)+'px,0)';
-  document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY-sur.yo);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
+  if(!sur.akti)return;hay.style.transform='translate3d('+(e.clientX-sur.w/2-sur.xo)+'px,'+(e.clientY-sur.h/2-sur.yo)+'px,0)';
+  document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX-sur.xo,e.clientY-sur.yo);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
 function hedefBul(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const sl=el.closest('.sl');if(sl)return {sl:+sl.dataset.sl,el:sl};
   if(el.closest('.orta'))return {orta:true,masa:true};if(el.closest('.masa'))return {masa:true};return null}
 const UC=()=>innerHeight>innerWidth&&innerWidth<700&&localStorage.getItem('okey_3sira')==='1';
@@ -435,7 +435,7 @@ function yerDegis(id,b){const R=G.ras,a=R.indexOf(id);if(a<0||a===b)return;R[a]=
   if(e>b){for(let i=e;i>b;i--)R[i]=R[i-1]}else{for(let i=e;i<b;i++)R[i]=R[i+1]}R[b]=id}
 function birak(x,y){const s=sur;sur=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
   if(!s.akti){secId=secId===s.id?null:s.id;ciz();tit();return}
-  hay.style.display='none';const h=hedefBul(x,y-(s.yo||0));hay.style.display='';
+  hay.style.display='none';const h=hedefBul(x-(s.xo||0),y-(s.yo||0));hay.style.display='';
   if(h&&h.sl!=null){yerDegis(s.id,h.sl);kaydet();ciz();tit();return}
   if(h&&h.orta&&G.sira===0&&G.faz==='at'){at(s.id,true);ciz();return}
   if(h&&h.masa&&G.sira===0&&G.faz==='at'){at(s.id,false);return}ciz()}
@@ -447,7 +447,7 @@ let cs=null;
 function cekBasla(e,kaynak){if(G.sira!==0||G.faz!=='cek'||G.bitti)return;if(kaynak==='sol'&&!G.at[3].length)return;e.preventDefault();
   const sb=$('istaka').querySelector('.sl'),r=sb.getBoundingClientRect(),w=r.width,h=r.height-6;
   hay.innerHTML=kaynak==='sol'?tasHtml(G.at[3][G.at[3].length-1]):'<div class="t" style="background:linear-gradient(#fdf9ef,#e6dbbf)"></div>';
-  hay.style.setProperty('--tw',w+'px');hay.style.setProperty('--th',h+'px');cs={kaynak,x:e.clientX,y:e.clientY,akti:false,w,h,pid:e.pointerId,yo:e.pointerType==='mouse'?0:Math.round(h*.7+16)}}
+  hay.style.setProperty('--tw',w+'px');hay.style.setProperty('--th',h+'px');cs={kaynak,x:e.clientX,y:e.clientY,akti:false,w,h,pid:e.pointerId,yo:0}}
 $('yigin').addEventListener('pointerdown',e=>cekBasla(e,'yigin'));
 $('d3').addEventListener('pointerdown',e=>cekBasla(e,'sol'));
 addEventListener('pointermove',e=>{if(!cs||e.pointerId!==cs.pid)return;cs.lx=e.clientX;cs.ly=e.clientY;
