@@ -35,6 +35,12 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
   .sahne .oy .av{width:38px!important;height:38px!important}.sahne .ust{height:32px!important}.sahne .yu{width:32px;height:32px}
   .tanim{height:48px;font-size:14px}.tas{height:40px;font-size:21px}.ust .logo span{display:none}
 }
+@media (min-aspect-ratio:5/4) and (min-height:521px){
+  .kap{max-width:1400px!important;display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);grid-template-rows:auto auto auto 1fr;column-gap:22px;row-gap:10px!important;padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
+  .kap>.tahta{grid-column:1;grid-row:1/-1;min-height:0;height:100%}
+  .kap>.sahne{grid-column:2;grid-row:1;margin:0!important;border-radius:22px!important}
+  .kap>.tsatir{grid-column:2;grid-row:2}.kap>.raf{grid-column:2;grid-row:3}.kap>.alt{grid-column:2;grid-row:4;align-self:start}
+}
 #pS.tik{animation:tik .28s ease-out}@keyframes tik{0%{transform:scale(1)}40%{transform:scale(1.35);color:#1f9d55}100%{transform:scale(1)}}
 </style>
 </head>
@@ -2179,17 +2185,17 @@ const hay=$('hay');let sur=null;
 let RECT=[];
 function rectler(){RECT=[...$('izg').querySelectorAll('.c.h')].map(el=>{const b=el.getBoundingClientRect();return {ix:+el.dataset.ix,x:b.left+b.width/2,y:b.top+b.height/2,s:b.width}})}
 function altindaki(x,y){let en=null,ed=1e9;for(const r of RECT){const d=Math.max(Math.abs(r.x-x),Math.abs(r.y-y));if(d<=r.s/2&&!O.G[r.ix].f)return r.ix;if(!O.G[r.ix].f){const e=Math.hypot(r.x-x,r.y-y);if(e<ed){ed=e;en=r}}}return en&&ed<en.s*.75?en.ix:null}
-function surBasla(e,kaynak){rectler();sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId};hay.textContent=kaynak.h;hay.style.transform='translate3d('+(e.clientX-30)+'px,'+(e.clientY-30)+'px,0)';hay.classList.add('ac');if(kaynak.el)kaynak.el.classList.add('kalk');tit()}
+function surBasla(e,kaynak){rectler();sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId,yo:e.pointerType==='mouse'?0:58};hay.textContent=kaynak.h;hay.style.transform='translate3d('+(e.clientX-30)+'px,'+(e.clientY-30-sur.yo)+'px,0)';hay.classList.add('ac');if(kaynak.el)kaynak.el.classList.add('kalk');tit()}
 function surHareket(e){if(!sur||e.pointerId!==sur.id)return;
   if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>10){sur.akti=true}
-  hay.style.transform='translate3d('+(e.clientX-30)+'px,'+(e.clientY-30)+'px,0)';sur.lx=e.clientX;sur.ly=e.clientY;
+  hay.style.transform='translate3d('+(e.clientX-30)+'px,'+(e.clientY-30-sur.yo)+'px,0)';sur.lx=e.clientX;sur.ly=e.clientY;
   if(!sur.akti)return;
-  const ix=altindaki(e.clientX,e.clientY);
+  const ix=altindaki(e.clientX,e.clientY-sur.yo);
   if(ix!==sur.son){const eski=sur.son!=null&&$('izg').querySelector('[data-ix="'+sur.son+'"]');if(eski)eski.classList.remove('hd');
     sur.son=ix;if(ix!=null){const yeni=$('izg').querySelector('[data-ix="'+ix+'"]');if(yeni)yeni.classList.add('hd');
       const ws=kelimeleri(ix);$('tanim').innerHTML=ws.map(w=>'<div><b>'+(w.d?'↓':'→')+'</b> '+esc(w.i)+' <i>'+w.k.length+' harf</i></div>').join('')}}}
 function surBit(e){if(!sur||e.pointerId!==sur.id)return;const s=sur;sur=null;hay.classList.remove('ac');if(s.el)s.el.classList.remove('kalk');if(kilit||O.sira!=='s'||O.bitti){ciz();return}
-  if(s.akti){const ix=altindaki(e.clientX,e.clientY);
+  if(s.akti){const ix=altindaki(e.clientX,e.clientY-(s.yo||0));
     if(s.tur==='raf'){if(ix!=null&&!O.G[ix].f){koy(ix,s.i);return}}
     else{ /* ızgaradaki taşı taşı */
       const e2=O.bek[s.ix];if(ix!=null&&ix!==s.ix&&!O.G[ix].f&&e2){delete O.bek[s.ix];O.raf[e2.i]=e2.h;koy(ix,e2.i);return}

@@ -3,7 +3,7 @@
    Kurallar: günlük süre, saat aralığı, açık oyunlar, mağaza, yakındakilerle oyun, görevler (ceza/ödül). */
 (function(){
 const U='https://script.google.com/macros/s/AKfycbywdIsoV4g096VtI6a61ffaanK0dTkppj7zf9_eu9eW3pTZISjxWVFn-INJ1rbzjIkL/exec';
-const L=()=>{try{const d=localStorage.getItem('salon_dil');if(d)return d==='en'?'en':'tr';return (navigator.language||'tr').startsWith('tr')?'tr':'en'}catch(e){return 'tr'}};
+const L=()=>{try{const d=localStorage.getItem('salon_dil');if(d)return d==='en'?'en':'tr';return 'tr'}catch(e){return 'tr'}};
 const al=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const J=(k,d)=>{try{return JSON.parse(al(k,'null'))||d}catch(e){return d}};
 const gun=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};

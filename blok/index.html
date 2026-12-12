@@ -129,7 +129,7 @@ body.bitti .tepsi{display:none}body.bitti .bitb{display:flex}
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const DIL={tr:{en:'En iyi',seri:'Seri',bitti:'Hamle kalmadı',puan:'Puanın',rekor:'Yeni rekor!',yeni:'Yeni oyun',bak:'Tahtaya bak',sonuc:'Sonuç',sor:'Yeni oyun başlasın mı?',sorp:'Mevcut oyun silinecek.',evet:'Başlat',vaz:'Vazgeç',harika:'Harika!',super:'Süper!',muhtesem:'Muhteşem!',kombo:'Kombo',btn:'EN'},
  en:{en:'Best',seri:'Streak',bitti:'No moves left',puan:'Your score',rekor:'New record!',yeni:'New game',bak:'View board',sonuc:'Result',sor:'Start a new game?',sorp:'Current game will be lost.',evet:'Start',vaz:'Cancel',harika:'Great!',super:'Super!',muhtesem:'Amazing!',kombo:'Combo',btn:'TR'}};
-let L=(()=>{try{return localStorage.getItem('salon_dil')||localStorage.getItem('b9_dil')||((navigator.language||'tr').startsWith('tr')?'tr':'en')}catch(e){return 'tr'}})();
+let L=(()=>{try{return localStorage.getItem('salon_dil')||localStorage.getItem('b9_dil')||('tr')}catch(e){return 'tr'}})();
 const t=k=>DIL[L][k];
 function dilUygula(){document.documentElement.lang=L;$('tEn').textContent=t('en');$('tSeri').textContent=t('seri');$('dil').textContent=t('btn')}
 

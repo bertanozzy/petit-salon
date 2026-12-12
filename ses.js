@@ -47,3 +47,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ses-dugme]
 const uyan=()=>{if(acik())ac();removeEventListener('pointerdown',uyan,true)};addEventListener('pointerdown',uyan,true);
 window.Ses={cal,acik,ayarla,dugme};
 })();
+/* Yan güvenli alan (iPhone Duo'daki yan durum çubuğu, yatay çentik): içerik ve pencereler altında kalmasın. Kenar boşluğu 0 olan telefonlarda hiçbir şey değişmez. */
+(function(){
+function kur(){
+  if(document.getElementById('saStil'))return;
+  const s=document.createElement('style');s.id='saStil';
+  s.textContent='.perde,#perde,.evc,.ilk{left:env(safe-area-inset-left,0px)!important;right:env(safe-area-inset-right,0px)!important}'+
+   'html.sa-k body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}'+
+   '@media (orientation:portrait){html.sa body{left:env(safe-area-inset-left,0px)!important;right:env(safe-area-inset-right,0px)!important}'+
+   'html.sa #ybBant{margin-left:calc((env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))/2);max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 24px)}}';
+  document.head.appendChild(s);
+  const yol=location.pathname;
+  if(getComputedStyle(document.body).position==='fixed'){if(!/\/(bulmaca|gazete)\//.test(yol)){document.documentElement.classList.add('sa');const bs=getComputedStyle(document.body);if(!document.documentElement.style.background)document.documentElement.style.background=bs.backgroundImage!=='none'?bs.backgroundColor+' '+bs.backgroundImage:bs.backgroundColor}}
+  else document.documentElement.classList.add('sa-k');
+}
+if(document.body)kur();else document.addEventListener('DOMContentLoaded',kur);
+})();

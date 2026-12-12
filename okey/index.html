@@ -219,7 +219,7 @@ const SOZ={dus:['Hmm…','Dur bir düşüneyim','Bu zor bir tane','Şuna bakayı
 
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const al=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let L=al('salon_dil',(navigator.language||'tr').startsWith('tr')?'tr':'en');
+let L=al('salon_dil','tr');
 const TX={tr:{gst:'Göster',gstA:' gösterge yaptı: herkese −1',dus:'Diğerlerinden −',bitOy:'Oyun bitti',birinci:' birinci!',yeniOy:'Yeni oyun',kural:'Kurallar',kuralH:'<ul><li>Herkes <b>20 puanla</b> başlar; puanı ilk 0\'a düşen oyun sonu demektir, en yüksek puanlı kazanır.</li><li>Sıran gelince desteden ya da <b>solundaki oyuncunun attığı</b> taşı çek, sonra bir taşı <b>sağına</b> at.</li><li><b>Per:</b> aynı renkte ardışık en az 3 taş (12-13-1 olur, 13-1-2 olmaz) ya da aynı sayıda farklı renkte 3-4 taş.</li><li><b>Okey</b> göstergenin aynı renkte bir fazlasıdır ve her taşın yerine geçer. <b>Sahte okey</b> (✿) okeyin yerine sayılır.</li><li>14 taşı perlere ya da <b>7 çifte</b> dizip 15. taşı atan biter.</li><li>Normal bitiş: diğerleri −2 · Okey atarak bitiş: −4 · Çiftten bitiş: −4 · İkisi birden: −8.</li><li>İlk çekişinden önce elinde göstergenin aynısı varsa <b>Göster</b>: diğerleri −1.</li><li>Deste biterse el berabere biter, puan değişmez.</li></ul>',pes:'Pes',pesS:'Pes ediyor musun?',pesA:'Istakan masaya devrilir, eli rastgele bir rakip alır ve senden 2 puan düşer. İstersen sonra puanları sıfırlayıp yeni oyuna başlarsın.',pesE:'Evet, pes et',vaz:'Vazgeç',pesB:'Pes ettin',pesK:' eli aldı: diğerleri −2',pesY:'Bir dahakine!',gos:'Gösterge',cek:'Desteden ya da soldan taş çek',atsec:'Taşı sağa at · bitirmek için ortaya at',bekle:' oynuyor…',dizS:'Seri diz',dizC:'Çift diz',at:'At',bitir:'Bitir',kaz:'Kazandın!',kazR:' kazandı',bitmez:'Bu elle bitmiyor',yeni:'Yeni el',beraber:'Deste bitti, berabere',sen:'Sen',okey:'Okey',cift:'çiftten',okeyle:'okey atarak',el:'El',btn:'EN',tas:'taş'},
  en:{gst:'Show',gstA:' showed the indicator: everyone −1',dus:'Others lose ',bitOy:'Game over',birinci:' wins!',yeniOy:'New game',kural:'Rules',kuralH:'<ul><li>Everyone starts with <b>20 points</b>; when someone drops to 0 the game ends and the highest score wins.</li><li>On your turn draw from the pile or take the tile <b>your left neighbour</b> discarded, then discard one tile <b>to your right</b>.</li><li><b>Melds:</b> 3+ consecutive tiles of one colour (12-13-1 is fine, 13-1-2 is not) or 3-4 tiles of the same number in different colours.</li><li>The <b>okey</b> is the indicator plus one in the same colour and is wild. The <b>false okey</b> (✿) counts as the okey tile.</li><li>Arrange 14 tiles into melds or <b>7 pairs</b> and discard the 15th to finish.</li><li>Normal finish: others −2 · Finishing by discarding the okey: −4 · Pairs: −4 · Both: −8.</li><li>Before your first draw, if you hold a copy of the indicator, <b>Show</b> it: others −1.</li><li>If the pile runs out the hand is a draw.</li></ul>',pes:'Fold',pesS:'Fold this hand?',pesA:'Your rack tips over, a random opponent takes the hand and you lose 2 points. You can then reset scores for a new game.',pesE:'Yes, fold',vaz:'Cancel',pesB:'You folded',pesK:' takes the hand: others −2',pesY:'Next time!',gos:'Indicator',cek:'Draw from the pile or the left',atsec:'Discard to the right · throw to the centre to finish',bekle:' is playing…',dizS:'Sort runs',dizC:'Sort pairs',at:'Discard',bitir:'Finish',kaz:'You won!',kazR:' won',bitmez:'This hand cannot finish',yeni:'New hand',beraber:'Pile ran out, draw',sen:'You',okey:'Okey',cift:'with pairs',okeyle:'by throwing the okey',el:'Hand',btn:'TR',tas:'tiles'}};
 const t=k=>TX[L][k];
@@ -418,11 +418,11 @@ $('pes').onclick=()=>{if(!G||G.bitti)return;perde('<h2>'+t('pesS')+'</h2><p>'+t(
 const hay=$('hay');let sur=null;
 $('istaka').addEventListener('pointerdown',e=>{const te=e.target.closest('.t');if(!te&&KOLAY()&&secId!=null&&!G.bitti){const sl=e.target.closest('.sl');if(sl){yerDegis(secId,+sl.dataset.sl);kaydet();ciz();tit()}return}if(!te||G.bitti)return;e.preventDefault();const id=+te.dataset.id;
   const b=te.getBoundingClientRect();hay.innerHTML=tasHtml(tasBul(id));hay.style.setProperty('--tw',b.width+'px');hay.style.setProperty('--th',b.height+'px');
-  sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId,t0:Date.now()};hay.style.transform='translate3d('+(e.clientX-b.width/2)+'px,'+(e.clientY-b.height/2)+'px,0)'});
+  sur={id,x:e.clientX,y:e.clientY,akti:false,el:te,w:b.width,h:b.height,pid:e.pointerId,t0:Date.now(),yo:e.pointerType==='mouse'?0:Math.round(b.height*.7+16)};hay.style.transform='translate3d('+(e.clientX-b.width/2)+'px,'+(e.clientY-b.height/2-sur.yo)+'px,0)'});
 addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.pid)return;sur.lx=e.clientX;sur.ly=e.clientY;
   const _d=Math.hypot(e.clientX-sur.x,e.clientY-sur.y);if(!sur.akti&&(KOLAY()?(_d>24||(_d>14&&Date.now()-sur.t0>160)):_d>8)){sur.akti=true;hay.classList.add('ac');sur.el.classList.add('kalk')}
-  if(!sur.akti)return;hay.style.transform='translate3d('+(e.clientX-sur.w/2)+'px,'+(e.clientY-sur.h/2)+'px,0)';
-  document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
+  if(!sur.akti)return;hay.style.transform='translate3d('+(e.clientX-sur.w/2)+'px,'+(e.clientY-sur.h/2-sur.yo)+'px,0)';
+  document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY-sur.yo);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
 function hedefBul(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const sl=el.closest('.sl');if(sl)return {sl:+sl.dataset.sl,el:sl};
   if(el.closest('.orta'))return {orta:true,masa:true};if(el.closest('.masa'))return {masa:true};return null}
 const UC=()=>innerHeight>innerWidth&&innerWidth<700&&localStorage.getItem('okey_3sira')==='1';
@@ -435,7 +435,7 @@ function yerDegis(id,b){const R=G.ras,a=R.indexOf(id);if(a<0||a===b)return;R[a]=
   if(e>b){for(let i=e;i>b;i--)R[i]=R[i-1]}else{for(let i=e;i<b;i++)R[i]=R[i+1]}R[b]=id}
 function birak(x,y){const s=sur;sur=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
   if(!s.akti){secId=secId===s.id?null:s.id;ciz();tit();return}
-  hay.style.display='none';const h=hedefBul(x,y);hay.style.display='';
+  hay.style.display='none';const h=hedefBul(x,y-(s.yo||0));hay.style.display='';
   if(h&&h.sl!=null){yerDegis(s.id,h.sl);kaydet();ciz();tit();return}
   if(h&&h.orta&&G.sira===0&&G.faz==='at'){at(s.id,true);ciz();return}
   if(h&&h.masa&&G.sira===0&&G.faz==='at'){at(s.id,false);return}ciz()}
@@ -447,16 +447,16 @@ let cs=null;
 function cekBasla(e,kaynak){if(G.sira!==0||G.faz!=='cek'||G.bitti)return;if(kaynak==='sol'&&!G.at[3].length)return;e.preventDefault();
   const sb=$('istaka').querySelector('.sl'),r=sb.getBoundingClientRect(),w=r.width,h=r.height-6;
   hay.innerHTML=kaynak==='sol'?tasHtml(G.at[3][G.at[3].length-1]):'<div class="t" style="background:linear-gradient(#fdf9ef,#e6dbbf)"></div>';
-  hay.style.setProperty('--tw',w+'px');hay.style.setProperty('--th',h+'px');cs={kaynak,x:e.clientX,y:e.clientY,akti:false,w,h,pid:e.pointerId}}
+  hay.style.setProperty('--tw',w+'px');hay.style.setProperty('--th',h+'px');cs={kaynak,x:e.clientX,y:e.clientY,akti:false,w,h,pid:e.pointerId,yo:e.pointerType==='mouse'?0:Math.round(h*.7+16)}}
 $('yigin').addEventListener('pointerdown',e=>cekBasla(e,'yigin'));
 $('d3').addEventListener('pointerdown',e=>cekBasla(e,'sol'));
 addEventListener('pointermove',e=>{if(!cs||e.pointerId!==cs.pid)return;cs.lx=e.clientX;cs.ly=e.clientY;
   if(!cs.akti&&Math.hypot(e.clientX-cs.x,e.clientY-cs.y)>8){cs.akti=true;hay.classList.add('ac')}
-  if(!cs.akti)return;hay.style.transform='translate3d('+(e.clientX-cs.w/2)+'px,'+(e.clientY-cs.h/2)+'px,0)';
-  document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
+  if(!cs.akti)return;hay.style.transform='translate3d('+(e.clientX-cs.w/2)+'px,'+(e.clientY-cs.h/2-cs.yo)+'px,0)';
+  document.querySelectorAll('.sl.hd').forEach(x=>x.classList.remove('hd'));const h=hedefBul(e.clientX,e.clientY-cs.yo);if(h&&h.sl!=null)h.el.classList.add('hd')},{passive:true});
 let cekAni=true;function cekBirak(x,y){const c=cs;cs=null;hay.classList.remove('ac');document.querySelectorAll('.sl.hd').forEach(e=>e.classList.remove('hd'));
   if(!c.akti){cek(c.kaynak);return}
-  hay.style.display='none';const h=hedefBul(x,y);hay.style.display='';
+  hay.style.display='none';const h=hedefBul(x,y-(c.yo||0));hay.style.display='';
   if(h&&h.sl!=null){const n0=G.el[0].length;cekAni=false;try{cek(c.kaynak)}finally{cekAni=true}if(G.el[0].length>n0){const id=G.el[0][G.el[0].length-1].id;yerDegis(id,h.sl);kaydet();ciz()}}}
 addEventListener('pointerup',e=>{if(cs&&e.pointerId===cs.pid)cekBirak(e.clientX,e.clientY)});
 addEventListener('pointercancel',()=>{if(cs)cekBirak(cs.lx??cs.x,cs.ly??cs.y)});

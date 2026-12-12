@@ -1,6 +1,6 @@
 /* Çengel arayüz çevirisi (bulmaca kelimeleri Türkçe kalır) */
 (function(){
-const L=(()=>{try{return localStorage.getItem('salon_dil')||((navigator.language||'tr').startsWith('tr')?'tr':'en')}catch(e){return 'tr'}})();
+const L=(()=>{try{return localStorage.getItem('salon_dil')||('tr')}catch(e){return 'tr'}})();
 if(L!=='en')return;
 document.documentElement.lang='en';
 const D={'Düello':'Duel','Sıra sende':'Your turn','Bitti':'Finished','Tek başına':'Solo','Sen':'You','Pas':'Pass','Değiştir':'Swap','İpucu':'Hint','Kelime':'Word','Taşları yenile':'New tiles',

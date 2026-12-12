@@ -119,6 +119,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 .oyun .tx b .seri{font:700 13px Rubik,sans-serif;font-style:normal;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:3px;display:none}.seri.var{display:inline-block;background:linear-gradient(#ffb03a,#f2661a);color:#fff}.seri.risk{display:inline-block;background:rgb(127 127 127/.16);color:var(--mut)}
 .oyun .rozet{position:absolute;top:10px;right:12px;font-size:11.5px;font-weight:700;background:#ffc83d;color:#3a2a00;padding:2px 8px;border-radius:999px}
 .not{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:900px){.ic{max-width:980px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.ic>:not(.oyun){grid-column:1/-1}}
 </style>
 <main class="ic">
   <div id="ebKart"></div>
@@ -343,7 +344,7 @@ const $=id=>document.getElementById(id);
 const T={tr:{bas:'Pöti Salon',sec:'Dokun: besle, tara, giydir',oyun:'Oyunlar',c:'Bulmacayı çöz, rakibini geç',b:'Satır, sütun, kutu: patlat!',o:'3 bilgisayar rakiple masaya otur',yak:'Yeni',not:'Bir kez açtıktan sonra internetsiz de oynanır.',kar:'Karakterini seç',tamam:'Tamam',btn:'EN',en:'En iyi'},
  en:{bas:'Petit Salon',sec:'Tap to feed, brush and dress up',oyun:'Games',c:'Solve the puzzle, beat your rival',b:'Rows, columns, boxes: clear them!',o:'Sit at the table with 3 bots',yak:'New',not:'Works offline after the first visit.',kar:'Pick your character',tamam:'Done',btn:'TR',en:'Best'}};
 const al=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let L=al('salon_dil',(navigator.language||'tr').startsWith('tr')?'tr':'en');
+let L=al('salon_dil','tr');
 let ben=al('salon_ben','tarcin');let ad=al('salon_ad','');
 function ciz(){const t=T[L];document.documentElement.lang=L;
   $('tBas').textContent=t.bas;$('tSec').textContent=t.sec;$('tOyun').textContent=t.oyun;$('tC').textContent=t.c;$('tO').textContent=t.o;$('tOneri').textContent=L==='tr'?'Öneri ya da şikâyet gönder':'Send an idea or complaint';$('tSb').textContent=L==='tr'?'Satranç':'Chess';$('tS').textContent=L==='tr'?'Basit, Normal ya da Zor · karakterli ya da sade':'Easy, Normal or Hard · with or without characters';$('tYak2').textContent=L==='tr'?'Yeni':'New';$('tYak3').textContent=L==='tr'?'Yeni':'New';$('tKb').textContent=L==='tr'?'Günün Kelimesi':'Word of the Day';$('tK').textContent=L==='tr'?'Her gün yeni kelime, 6 deneme':'A new Turkish word daily, 6 tries';$('tYak').textContent=t.yak;$('tNot').textContent=t.not;$('tKar').textContent=t.kar;$('tamam').textContent=t.tamam;
