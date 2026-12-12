@@ -46,13 +46,14 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 @keyframes parla{40%{transform:scale(1.18);text-shadow:0 0 24px var(--gold)}}
 </style>
 <style>
-@media (orientation:landscape) and (max-height:620px){
-  .kap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:18px;row-gap:8px;
+@media (orientation:landscape) and (max-height:620px),(orientation:landscape) and (max-height:820px) and (min-aspect-ratio:5/4){
+  .kap{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) auto minmax(0,.65fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:18px;row-gap:8px;
     padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)}
   .ust{grid-column:1;grid-row:1;flex-wrap:wrap;height:auto;row-gap:6px}
   .skor{grid-column:1;grid-row:2}
   .gorev{grid-column:1;grid-row:3;align-self:start;justify-self:stretch;border-radius:16px}
-  .tahtaK{grid-column:2;grid-row:1/5;width:min(calc(var(--vh,100vh) - 20px),52vw);height:100%}
+  .tahtaK{grid-column:2;grid-row:1/5;width:min(calc(var(--vh,100vh) - 20px),50vw);height:100%}
+  .skor .en{white-space:nowrap}.ust .logo{display:none}
   .tepsi{grid-column:3;grid-row:1/5;height:100%!important;grid-template-columns:1fr!important;grid-template-rows:repeat(3,minmax(0,1fr))}
   .ust .logo span{display:none}
   .bitb{grid-column:3;grid-row:1/5;height:100%!important;flex-direction:column;justify-content:center;align-items:stretch}
