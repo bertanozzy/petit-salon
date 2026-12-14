@@ -332,7 +332,7 @@ function yukle(){try{const k=JSON.parse(al('satranc1','null'));if(!k||k.bitti)re
   O={s,hamleler:k.hamleler||[],ben:k.ben||'w',rakip:k.rakip||'lokum',sv:k.sv||({pamuk:1,lokum:2,bilge:3}[k.rakip]||2),son:k.son||null,bitti:false,yigin:[],sure:k.sure||0,kalan:k.kalan||null,ileri:[],t0:Date.now()};cevrik=O.ben==='b';return true}catch(e){return false}}
 function yeniOyun(rakip,renk,sv){soz='';const s=S.bas();s.tekrar[S.anahtar(s)]=1;const ben=renk==='r'?(Math.random()<.5?'w':'b'):renk;const su=+al('satranc_sure','10')||0;O={s,hamleler:[],ben,rakip,sv:sv||2,son:null,bitti:false,yigin:[],ileri:[],sure:su,kalan:su?{w:su*60000,b:su*60000}:null,t0:Date.now()};cevrik=ben==='b';secili=null;bitDurum=null;kaydet();ciz();if(s.renk!==O.ben)setTimeout(botOyna,600)}
 /* ---- çizim ---- */
-function boyut(){const kap=$('kap'),yatay=innerWidth>innerHeight&&innerHeight<=620;let T;
+function boyut(){const kap=$('kap'),yatay=innerWidth>innerHeight&&(innerHeight<=620||innerWidth/innerHeight>=1.25);let T;
   if(yatay)T=Math.min(innerHeight-44-60,innerWidth*.5);else{const duz=document.body.classList.contains('duz');T=Math.min(duz?kap.clientWidth:kap.clientWidth-24-20,innerHeight-50-86*2-28-90)}T=Math.max(240,Math.floor(T/8)*8);document.body.classList.contains('duz')&&(T=Math.min(T,kap.clientWidth));document.documentElement.style.setProperty('--T',T+'px')}
 function ciz(){if(!O)return;const s=O.s,tb=$('tahta');const sahK=S.sahta(s)?S.sahYeri(s.b,s.renk):-1;let h='';
   for(let gi=0;gi<64;gi++){const i=cevrik?63-gi:gi,R=S.sira(i),F=S.fil(i),acik=(R+F)%2===0;let c='k '+(acik?'a':'d');
